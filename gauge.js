@@ -3,7 +3,7 @@
    Lightweight SVG gauge + trend-line renderer with:
    - Smooth requestAnimationFrame needle & arc animations
    - Smooth numeric counter interpolation
-   - High-contrast glowing cybernetic automotive visuals
+   - Clean, high-contrast automotive visuals
    - Clickable interactive pie / donut chart with slice inspection
    ============================================================ */
 
@@ -37,15 +37,15 @@ const VC = (() => {
   }
 
   const STATUS_COLOR = {
-    ok:   "#0ea5e9",
-    warn: "#f59e0b",
-    crit: "#ef4444"
+    ok:   "#2558b8",
+    warn: "#b45309",
+    crit: "#b91c1c"
   };
 
   const STATUS_GLOW = {
-    ok:   "rgba(14, 165, 233, 0.15)",
-    warn: "rgba(245, 158, 11, 0.15)",
-    crit: "rgba(239, 68, 68, 0.18)"
+    ok:   "rgba(37, 88, 184, 0.14)",
+    warn: "rgba(180, 83, 9, 0.14)",
+    crit: "rgba(185, 28, 28, 0.14)"
   };
 
   function polarToCartesian(cx, cy, r, angleDeg) {
@@ -124,21 +124,11 @@ const VC = (() => {
         class: "vc-radial-gauge"
       });
 
-      // Filter for glow effect
-      const defs = el("defs");
-      const filter = el("filter", { id: `glow-${Math.random().toString(36).substr(2, 6)}`, x: "-20%", y: "-20%", width: "140%", height: "140%" });
-      filter.appendChild(el("feGaussianBlur", { stdDeviation: "3", result: "blur" }));
-      filter.appendChild(el("feMerge", {}));
-      filter.lastChild.appendChild(el("feMergeNode", { in: "blur" }));
-      filter.lastChild.appendChild(el("feMergeNode", { in: "SourceGraphic" }));
-      defs.appendChild(filter);
-      svg.appendChild(defs);
-
       // Background track arc
       trackArc = el("path", {
         d: arcPathData(cx, cy, r, startAngle, startAngle + sweep),
         fill: "none",
-        stroke: "rgba(255, 255, 255, 0.08)",
+        stroke: "#e2e8f2",
         "stroke-width": "10",
         "stroke-linecap": "round"
       });
@@ -183,7 +173,7 @@ const VC = (() => {
         x: cx,
         y: cy - 2,
         "text-anchor": "middle",
-        "font-family": "Rajdhani, -apple-system, sans-serif",
+        "font-family": "Manrope, Inter, -apple-system, sans-serif",
         "font-weight": "700",
         "font-size": "24",
         fill: STATUS_COLOR.ok,
@@ -198,9 +188,8 @@ const VC = (() => {
         "text-anchor": "middle",
         "font-family": "Inter, -apple-system, sans-serif",
         "font-weight": "600",
-        "font-size": "11",
-        fill: "var(--text-tertiary)",
-        letterSpacing: "0.5px"
+        "font-size": "12",
+        fill: "var(--text-tertiary)"
       }, unit);
       svg.appendChild(unitText);
 
@@ -231,7 +220,6 @@ const VC = (() => {
       if (valueArc) {
         valueArc.setAttribute("d", arcPathData(cx, cy, r, startAngle, curAngle));
         valueArc.setAttribute("stroke", finalColor);
-        valueArc.style.filter = `drop-shadow(0 0 6px ${STATUS_GLOW[finalStatus]})`;
       }
 
       // Update needle head
@@ -330,21 +318,20 @@ const VC = (() => {
       x: cx, y: cy + 2,
       "text-anchor": "middle",
       "font-size": "22",
-      "font-family": "Rajdhani, -apple-system, sans-serif",
+      "font-family": "Manrope, Inter, -apple-system, sans-serif",
       "font-weight": "700",
       fill: "var(--text-primary)"
     }, total.toString());
     svg.appendChild(totalText);
 
     const subText = el("text", {
-      x: cx, y: cy + 18,
+      x: cx, y: cy + 19,
       "text-anchor": "middle",
-      "font-size": "9",
+      "font-size": "11",
       "font-family": "Inter, -apple-system, sans-serif",
       "font-weight": "600",
-      "letter-spacing": "1px",
       fill: "var(--text-tertiary)"
-    }, "METRICS");
+    }, "metrics");
     svg.appendChild(subText);
 
     // Clicking center also triggers select
@@ -394,7 +381,7 @@ const VC = (() => {
       const y = padT + (plotH / gridLines) * i;
       svg.appendChild(el("line", {
         x1: padL, y1: y, x2: width - padR, y2: y,
-        stroke: "rgba(255, 255, 255, 0.07)", "stroke-width": 1
+        stroke: "#e2e8f2", "stroke-width": 1
       }));
       const val = max - (span / gridLines) * i;
       const label = el("text", {
@@ -416,15 +403,14 @@ const VC = (() => {
         return `${x},${y}`;
       });
 
-      // Glowing stroke
+      // Trend line
       svg.appendChild(el("polyline", {
         points: points.join(" "),
         fill: "none",
-        stroke: s.color || "#00e5ff",
+        stroke: s.color || "#0ea5e9",
         "stroke-width": "2.2",
         "stroke-linejoin": "round",
-        "stroke-linecap": "round",
-        style: `filter: drop-shadow(0 0 5px ${s.color || '#00e5ff'});`
+        "stroke-linecap": "round"
       }));
 
       // Data dots

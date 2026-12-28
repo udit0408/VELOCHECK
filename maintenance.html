@@ -6,113 +6,93 @@
     <title>Maintenance History — VELOCHECK</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#070a0f">
+    <meta name="theme-color" content="#f1f5fa">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <script src="auth-client.js"></script>
+    <script src="auth-client.js" defer></script>
     <script src="app-navigation.js" defer></script>
 </head>
 <body class="maintenance-page">
     <header class="vc-header">
         <div class="vc-brand">
-            <span class="mark" style="border-color:var(--signal-cyan); box-shadow:0 0 14px var(--signal-cyan-glow);"></span>
+            <a href="homepage.html" class="back-link" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            <span class="mark" aria-hidden="true"></span>
             <div>
                 <h1 class="title">VELOCHECK</h1>
-                <p class="tagline" id="userTagline">Operator 9140 · Udit Veer Singh · <a href="homepage.html" style="color:var(--signal-cyan);text-decoration:none;">← Dashboard</a></p>
+                <p class="tagline" id="userTagline">Service &amp; maintenance history</p>
             </div>
         </div>
         <div class="vc-header-meta">
-            Service Records Matrix<br>
-            <strong style="color:var(--signal-green);">Verified Digital Log</strong>
+            Service log
+            <strong style="color:var(--signal-green);">Saved locally</strong>
         </div>
     </header>
 
     <main class="vc-page">
-        <!-- Back Navigation & Top Bar -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-            <a href="homepage.html" class="btn btn-outline btn-sm" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
-                ← Back to Dashboard
-            </a>
-            <div style="display:flex; gap:8px;">
-                <button type="button" class="btn btn-outline btn-sm" id="exportHistoryBtn">
-                    🖨️ Export Service Log
-                </button>
-                <button type="button" class="btn btn-primary btn-sm" id="openLogModalBtn">
-                    ➕ Log Maintenance
-                </button>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <span style="font-size:14px; color:var(--text-secondary);">Keep track of tyre checks, repairs, and replacements.</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="exportHistoryBtn">Print Log</button>
+                <button type="button" class="btn btn-sm" id="openLogModalBtn">Add Record</button>
             </div>
         </div>
 
-        <!-- =========================================================
-             SUMMARY METRICS BAR
-             ========================================================= -->
         <section class="maint-summary-grid">
             <div class="maint-stat-card">
-                <span class="maint-stat-k">🗓️ Last Service</span>
+                <span class="maint-stat-k">Last service</span>
                 <span class="maint-stat-v" id="statLastDate">14 Oct 2026</span>
-                <span class="maint-stat-sub">10 days ago · Bay #2</span>
+                <span class="maint-stat-sub">Hazratganj Bay 2</span>
             </div>
             <div class="maint-stat-card">
-                <span class="maint-stat-k">⏱️ Next Due Date</span>
+                <span class="maint-stat-k">Next due date</span>
                 <span class="maint-stat-v" id="statNextDue" style="color:var(--signal-amber);">14 Apr 2027</span>
-                <span class="maint-stat-sub">172 days remaining</span>
+                <span class="maint-stat-sub">Routine checkup</span>
             </div>
             <div class="maint-stat-card">
-                <span class="maint-stat-k">🔬 Avg Tread Depth</span>
+                <span class="maint-stat-k">Average tread depth</span>
                 <span class="maint-stat-v" id="statAvgTread" style="color:var(--signal-green);">6.2 mm</span>
-                <span class="maint-stat-sub">Optimal (Health 85%)</span>
+                <span class="maint-stat-sub">Healthy (85%)</span>
             </div>
             <div class="maint-stat-card">
-                <span class="maint-stat-k">🏢 Primary Workshop</span>
-                <span class="maint-stat-v" style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Cyber Hub Bay</span>
-                <span class="maint-stat-sub">Hazratganj, Lucknow</span>
+                <span class="maint-stat-k">Primary workshop</span>
+                <span class="maint-stat-v" style="font-size:15px;">Hazratganj Hub</span>
+                <span class="maint-stat-sub">Lucknow</span>
             </div>
         </section>
 
-        <!-- =========================================================
-             FILTER & SEARCH CONTROLS
-             ========================================================= -->
         <section class="maint-filter-bar">
             <select id="vehicleFilter" style="width:auto; min-width:180px;">
-                <option value="ALL">🚗 All Vehicles (Fleet View)</option>
-                <option value="UP32 EV 2026" selected>Car — UP32 EV 2026 (4-Wheeler)</option>
-                <option value="UP32 AW 7094">Bike — UP32 AW 7094 (2-Wheeler)</option>
+                <option value="ALL">All vehicles</option>
+                <option value="UP32 EV 2026" selected>Car — UP32 EV 2026</option>
+                <option value="UP32 AW 7094">Bike — UP32 AW 7094</option>
             </select>
 
             <select id="serviceTypeFilter" style="width:auto; min-width:190px;">
-                <option value="ALL">🛠️ All Service Categories</option>
-                <option value="BALANCING_ALIGNMENT">Dynamic Balancing &amp; Alignment</option>
+                <option value="ALL">All service types</option>
+                <option value="BALANCING_ALIGNMENT">Balancing &amp; Alignment</option>
                 <option value="REPLACEMENT">Tyre Replacement</option>
-                <option value="PUNCTURE_SEAL">Puncture &amp; Bead Seal</option>
-                <option value="CHECKUP">3D Laser Tread Checkup</option>
+                <option value="PUNCTURE_SEAL">Puncture &amp; Seal</option>
+                <option value="CHECKUP">Tread Checkup</option>
             </select>
 
-            <input type="text" id="maintSearchInput" class="maint-filter-input" placeholder="🔍 Search by workshop, mechanic, brand, or job card...">
+            <input type="text" id="maintSearchInput" class="maint-filter-input" placeholder="Search workshop, technician, or brand...">
         </section>
 
-        <!-- =========================================================
-             MAINTENANCE RECORDS TIMELINE LIST
-             ========================================================= -->
-        <div class="maint-list" id="maintRecordsContainer">
-            <!-- Populated dynamically by JavaScript -->
-        </div>
+        <div class="maint-list" id="maintRecordsContainer"></div>
 
-        <!-- Next Service CTA Banner -->
-        <section class="panel" style="background:linear-gradient(135deg, rgba(0,229,255,0.06) 0%, rgba(13,24,41,0.8) 100%); border-color:var(--line-bright); text-align:center; padding:24px;">
-            <h3 style="font-family:var(--font-display); font-size:20px; font-weight:700; color:#fff; letter-spacing:1px; margin-bottom:6px;">
-                Due for a Scheduled Tyre Rotation or Laser Balancing?
+        <section class="panel" style="text-align:center; padding:24px;">
+            <h3 style="font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--text-primary); margin-bottom:6px;">
+                Need a tyre rotation or checkup?
             </h3>
-            <p style="font-size:13px; color:var(--text-secondary); max-width:480px; margin:0 auto 16px;">
-                Keep your tread wear even and fuel efficiency optimal. Book an instant service center checkup pass or emergency mobile pitstop.
+            <p style="font-size:13.5px; color:var(--text-secondary); max-width:480px; margin:0 auto 16px;">
+                Book a service centre slot or request roadside assistance in a few taps.
             </p>
-            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-                <a href="towing.html" class="btn btn-primary" style="text-decoration:none;">
-                    🎟️ Book Diagnostic Pass / Service
-                </a>
-                <a href="subscription.html" class="btn btn-outline" style="text-decoration:none;">
-                    👑 View VIP Pitstop Discounts
-                </a>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <a href="towing.html" class="btn">Book Service or Towing</a>
+                <a href="subscription.html" class="btn btn-outline">View Plans</a>
             </div>
         </section>
     </main>
@@ -250,9 +230,7 @@
                 <!-- Dynamically rendered -->
             </div>
             <div style="padding:14px 20px; border-top:1px solid var(--line-dim); display:flex; justify-content:flex-end; gap:10px;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
-                    🖨️ Print Job Card
-                </button>
+                <button type="button" class="btn btn-sm" onclick="window.print()">Print Job Card</button>
             </div>
         </div>
     </div>
@@ -262,120 +240,120 @@
          ========================================================= -->
     <script>
         (function() {
-            // Seed Records Data
+            // Seed Records Data (clear, everyday language)
             const DEFAULT_RECORDS = [
                 {
-                    id: "JOB-9140-LKO",
+                    id: "JOB-9140",
                     date: "2026-10-14T11:30:00",
-                    formattedDate: "14 Oct 2026 · 11:30 AM",
+                    formattedDate: "14 Oct 2026, 11:30 AM",
                     odometer: "18,420 km",
                     vehiclePlate: "UP32 EV 2026",
-                    vehicleType: "Car (4-Wheeler)",
+                    vehicleType: "Car",
                     serviceCategory: "BALANCING_ALIGNMENT",
-                    serviceTitle: "Dynamic Wheel Balancing & 3D Laser Alignment",
-                    status: "VERIFIED & OPTIMAL",
+                    serviceTitle: "Wheel Alignment & Balancing",
+                    status: "Completed",
                     tyre: {
-                        position: "All 4 Tyres (FL, FR, RL, RR)",
-                        brand: "Bridgestone Turanza 195/65 R15 (91V)",
+                        position: "All 4 tyres",
+                        brand: "Bridgestone Turanza 195/65 R15",
                         treadDepth: 6.2,
-                        treadStatus: "Optimal (> 4.0mm)",
-                        pressure: "33.0 PSI (Cold target 32 PSI)",
+                        treadStatus: "Good",
+                        pressure: "33.0 PSI",
                         scopeTags: [
-                            "🔬 3D Laser Alignment (+0.08° Toe)",
-                            "⚖️ Dynamic Balancing (15g clip weights)",
-                            "📟 TPMS Nitrogen Purge (99.2%)",
-                            "🔍 Bead Micro-Fissure Clean"
+                            "Checked and adjusted wheel alignment",
+                            "Balanced all 4 wheels",
+                            "Filled tyres with nitrogen",
+                            "Inspected valve stems and rim seals"
                         ],
-                        notes: "Zero irregular tyre cupping detected. Full four-wheel camber and caster within OEM factory tolerances."
+                        notes: "Tyres are wearing evenly. Steering and alignment are within normal limits."
                     },
                     workshop: {
-                        name: "Velocheck Cyber Hub - Hazratganj",
-                        bay: "Central Diagnostic Bay #2",
-                        address: "Hazratganj, Lucknow, UP",
-                        technician: "Neeraj Yadav (Master Certified Tech #TECH-419)",
+                        name: "Velocheck Hub, Hazratganj",
+                        bay: "Bay 2",
+                        address: "Hazratganj, Lucknow",
+                        technician: "Neeraj Yadav",
                         phone: "9456923238",
-                        tokenRef: "TOW-7706-LKO",
+                        tokenRef: "TOW-7706",
                         cost: "₹1,850",
-                        discountApplied: "PRO VIP 15% (Saved ₹277)",
+                        discountApplied: "Pro discount saved ₹277",
                         nextDue: "14 Apr 2027 or 28,000 km"
                     }
                 },
                 {
-                    id: "JOB-5122-LKO",
+                    id: "JOB-5122",
                     date: "2025-06-26T16:15:00",
-                    formattedDate: "26 Jun 2025 · 04:15 PM",
+                    formattedDate: "26 Jun 2025, 4:15 PM",
                     odometer: "12,150 km",
                     vehiclePlate: "UP32 AW 7094",
-                    vehicleType: "Bike (2-Wheeler)",
+                    vehicleType: "Bike",
                     serviceCategory: "REPLACEMENT",
-                    serviceTitle: "Full Tyre Replacement & Alloy Bead Reseal",
-                    status: "FACTORY FRESH",
+                    serviceTitle: "New Tyres Fitted",
+                    status: "Completed",
                     tyre: {
-                        position: "Front & Rear Wheels",
-                        brand: "MRF Zapper FX1 90/90-17 & MRF Revz 130/70-R17",
+                        position: "Front & rear tyres",
+                        brand: "MRF Zapper (Front) / MRF Revz (Rear)",
                         treadDepth: 8.0,
-                        treadStatus: "Brand New (8.0mm)",
-                        pressure: "Front: 28.0 PSI | Rear: 32.0 PSI",
+                        treadStatus: "New",
+                        pressure: "Front 28 PSI · Rear 32 PSI",
                         scopeTags: [
-                            "🔄 Complete 2-Axle Tyre Replacement",
-                            "⚖️ High-Speed Dynamic Spin Balance",
-                            "🔩 High-Durability Brass Valve Stem",
-                            "📟 Nitrogen 100% Purity Fill"
+                            "Replaced both front and rear tyres",
+                            "Balanced both wheels",
+                            "Installed new brass valve stems",
+                            "Filled with nitrogen and checked for leaks"
                         ],
-                        notes: "Both tyres replaced with factory certified compound. Alloy rim bead cleaned and sealed with chemical bead sealant."
+                        notes: "Both tyres are brand new and seated properly on the rims."
                     },
                     workshop: {
-                        name: "Velocheck Authorized Pitstop - Gomti Nagar",
-                        bay: "Express Bay 2",
+                        name: "Velocheck Pitstop, Gomti Nagar",
+                        bay: "Bay 2",
                         address: "Vibhuti Khand, Gomti Nagar, Lucknow",
-                        technician: "Shivam Shukla (Wheel & Suspension Specialist)",
+                        technician: "Shivam Shukla",
                         phone: "8965234238",
-                        tokenRef: "TOW-5122-LKO",
+                        tokenRef: "TOW-5122",
                         cost: "₹4,600",
-                        discountApplied: "Standard Warranty Included",
+                        discountApplied: "Standard warranty included",
                         nextDue: "26 Jun 2030 or 35,000 km"
                     }
                 },
                 {
-                    id: "JOB-3401-LKO",
+                    id: "JOB-3401",
                     date: "2025-03-12T14:45:00",
-                    formattedDate: "12 Mar 2025 · 02:45 PM",
+                    formattedDate: "12 Mar 2025, 2:45 PM",
                     odometer: "11,200 km",
                     vehiclePlate: "UP32 EV 2026",
-                    vehicleType: "Car (4-Wheeler)",
+                    vehicleType: "Car",
                     serviceCategory: "PUNCTURE_SEAL",
-                    serviceTitle: "Micro-Puncture Repair & Bead Seal Maintenance",
-                    status: "SEALED & TESTED",
+                    serviceTitle: "Puncture Repair",
+                    status: "Completed",
                     tyre: {
-                        position: "Rear Left (RL)",
+                        position: "Rear left tyre",
                         brand: "Bridgestone Turanza 195/65 R15",
                         treadDepth: 6.8,
-                        treadStatus: "Healthy (6.8mm)",
-                        pressure: "32.5 PSI (Target 32 PSI)",
+                        treadStatus: "Good",
+                        pressure: "32.5 PSI",
                         scopeTags: [
-                            "🔍 2mm Radial Nail Puncture Repair",
-                            "🩹 Mushroom Patch Internal Seal",
-                            "🔬 Cold Chemical Vulcanization",
-                            "🌊 Submersion Tank Leak Test Clean"
+                            "Removed small nail from tread",
+                            "Fitted internal mushroom patch",
+                            "Sealed puncture from inside",
+                            "Tested in water tank — no leaks"
                         ],
-                        notes: "Internal radial stem patch applied to 2mm tread puncture. 100% airtight leak test verified in diagnostic tank."
+                        notes: "Tyre passed full leak test after repair and is safe for regular driving."
                     },
                     workshop: {
-                        name: "Velocheck Diagnostic Station - Alambagh Hub",
-                        bay: "Rapid Bay 1",
+                        name: "Velocheck Service, Alambagh",
+                        bay: "Bay 1",
                         address: "Alambagh, Lucknow",
-                        technician: "Sameer Khan (Senior Diagnostic Engineer)",
+                        technician: "Sameer Khan",
                         phone: "8383629470",
-                        tokenRef: "TOW-3401-LKO",
+                        tokenRef: "TOW-3401",
                         cost: "₹450",
-                        discountApplied: "Zero Deductible",
-                        nextDue: "Scheduled Routine Re-check"
+                        discountApplied: "Warranty repair",
+                        nextDue: "Check at next routine service"
                     }
                 }
             ];
 
-            // LocalStorage Key
-            const STORAGE_KEY = "velocheck_maintenance_records";
+            // Bump storage key so clean records load immediately
+            const STORAGE_KEY = "velocheck_maintenance_records_v2";
 
             function getRecords() {
                 try {
@@ -441,12 +419,11 @@
                 });
 
                 if (filtered.length === 0) {
-                    container.innerHTML = 
-                        '<div class="panel" style="text-align:center; padding:40px 20px; color:var(--text-secondary);">' +
-                        '<div style="font-size:36px; margin-bottom:8px;">🔍</div>' +
-                        '<h3 style="color:#fff; margin-bottom:6px;">No Maintenance Records Found</h3>' +
-                        '<p style="font-size:13px; max-width:340px; margin:0 auto 16px;">No logs match your filter criteria. Try choosing another vehicle or log a new service entry above.</p>' +
-                        '<button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById(\'openLogModalBtn\').click()">➕ Log New Maintenance</button>' +
+                    container.innerHTML =
+                        '<div class="panel" style="text-align:center; padding:44px 20px; color:var(--text-secondary);">' +
+                        '<h3 style="color:var(--text-primary); margin-bottom:6px;">No service records found</h3>' +
+                        '<p style="font-size:14px; max-width:340px; margin:0 auto 18px;">Try changing your filter or add a new service record.</p>' +
+                        '<button type="button" class="btn btn-sm" onclick="document.getElementById(\'openLogModalBtn\').click()">Add Record</button>' +
                         '</div>';
                     return;
                 }
@@ -454,112 +431,81 @@
                 container.innerHTML = "";
 
                 filtered.forEach(rec => {
-                    const isBike = rec.vehiclePlate.includes("AW 7094") || rec.vehicleType.toLowerCase().includes("bike");
-                    const vehIcon = isBike ? "🏍️" : "🚗";
                     const treadPct = Math.min(100, Math.round((rec.tyre.treadDepth / 8.0) * 100));
                     const isWarning = rec.tyre.treadDepth < 3.0;
+                    const treadLabel = rec.tyre.treadDepth >= 5 ? "Good condition" : rec.tyre.treadDepth >= 3 ? "Getting worn" : "Replace soon";
 
                     const card = document.createElement("div");
                     card.className = "maint-card";
-                    card.innerHTML = 
+                    card.innerHTML =
                         `<div class="maint-card-header">
                             <div class="maint-card-title-group">
-                                <div class="maint-card-date">
-                                    <span>🗓️ ${rec.formattedDate}</span>
-                                    <span style="font-size:12px; background:rgba(255,255,255,0.06); padding:2px 8px; border-radius:4px; border:1px solid var(--line); color:var(--text-secondary);">
-                                        📟 ${rec.odometer}
-                                    </span>
-                                </div>
-                                <div class="maint-card-meta">
-                                    <strong>${vehIcon} ${rec.vehiclePlate}</strong> (${rec.vehicleType}) · ${rec.serviceTitle}
-                                </div>
+                                <div class="maint-card-service">${rec.serviceTitle}</div>
+                                <div class="maint-card-meta">${rec.formattedDate} · ${rec.vehiclePlate} (${rec.vehicleType}) · ${rec.odometer}</div>
                             </div>
-                            <span class="status-chip ${isWarning ? 'warn' : ''}">
-                                ${rec.status}
-                            </span>
+                            <span class="status-chip ${isWarning ? 'warn' : 'good'}">${rec.status}</span>
+                        </div>
+
+                        <div class="maint-quick-stats">
+                            <div class="maint-quick-item">
+                                <span>Amount paid</span>
+                                <strong>${rec.workshop.cost}</strong>
+                            </div>
+                            <div class="maint-quick-item">
+                                <span>Garage</span>
+                                <strong>${rec.workshop.name}</strong>
+                            </div>
+                            <div class="maint-quick-item">
+                                <span>Tread left</span>
+                                <strong style="color:${isWarning ? 'var(--signal-amber)' : 'var(--signal-green)'};">${rec.tyre.treadDepth} mm (${treadLabel})</strong>
+                            </div>
                         </div>
 
                         <div class="maint-sections-grid">
-                            <!-- Section 1: Tyre Section & Diagnostics -->
                             <div class="maint-sub-panel">
-                                <div class="maint-sub-title">
-                                    <span>🛞</span> Tyre Diagnostics &amp; Specification
+                                <div class="maint-sub-title">What was done</div>
+                                <ul class="maint-work-list">
+                                    ${rec.tyre.scopeTags.map(tag => `<li>${tag}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="maint-sub-panel">
+                                <div class="maint-sub-title">Tyre &amp; workshop details</div>
+                                <div class="maint-data-row">
+                                    <span class="k">Tyres checked</span>
+                                    <span class="v">${rec.tyre.position}</span>
                                 </div>
                                 <div class="maint-data-row">
-                                    <span class="k">Tyre Axle Position</span>
-                                    <span class="v" style="color:var(--signal-cyan);">${rec.tyre.position}</span>
-                                </div>
-                                <div class="maint-data-row">
-                                    <span class="k">Brand &amp; Profile Spec</span>
-                                    <span class="v">${rec.tyre.brand}</span>
-                                </div>
-                                <div class="maint-data-row">
-                                    <span class="k">Calibrated Pressure</span>
+                                    <span class="k">Pressure set</span>
                                     <span class="v">${rec.tyre.pressure}</span>
                                 </div>
-
+                                <div class="maint-data-row">
+                                    <span class="k">Mechanic</span>
+                                    <span class="v">${rec.workshop.technician}</span>
+                                </div>
+                                <div class="maint-data-row">
+                                    <span class="k">Job ID</span>
+                                    <span class="v">${rec.id}</span>
+                                </div>
                                 <div class="tread-depth-wrap">
-                                    <div style="display:flex; justify-content:space-between; font-size:11.5px;">
-                                        <span style="color:var(--text-secondary);">Recorded Tread Depth</span>
-                                        <strong style="color:${isWarning ? 'var(--signal-amber)' : 'var(--signal-green)'};">${rec.tyre.treadDepth} mm (${treadPct}% Life)</strong>
+                                    <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-secondary);">
+                                        <span>Tread life remaining</span>
+                                        <strong style="color:var(--text-primary);">${treadPct}%</strong>
                                     </div>
                                     <div class="tread-depth-bar">
                                         <div class="tread-depth-fill ${isWarning ? 'warning' : ''}" style="width:${treadPct}%;"></div>
                                     </div>
                                 </div>
-
-                                <div class="maint-chips-row">
-                                    ${rec.tyre.scopeTags.map(tag => `<span class="maint-work-chip">${tag}</span>`).join('')}
-                                </div>
-                            </div>
-
-                            <!-- Section 2: Workshop & Invoice Details -->
-                            <div class="maint-sub-panel">
-                                <div class="maint-sub-title" style="color:var(--signal-amber);">
-                                    <span>🏢</span> Workshop &amp; Certification
-                                </div>
-                                <div class="maint-data-row">
-                                    <span class="k">Service Centre</span>
-                                    <span class="v" style="color:#fff;">${rec.workshop.name}</span>
-                                </div>
-                                <div class="maint-data-row">
-                                    <span class="k">Location / Station Bay</span>
-                                    <span class="v">${rec.workshop.bay}</span>
-                                </div>
-                                <div class="maint-data-row">
-                                    <span class="k">Lead Technician</span>
-                                    <span class="v">${rec.workshop.technician}</span>
-                                </div>
-                                <div class="maint-data-row">
-                                    <span class="k">Workshop Contact</span>
-                                    <span class="v">
-                                        <a href="tel:+91${rec.workshop.phone}" style="color:var(--signal-cyan); text-decoration:none;">
-                                            📞 ${rec.workshop.phone}
-                                        </a>
-                                    </span>
-                                </div>
-                                <div class="maint-data-row">
-                                    <span class="k">Official Job Card ID</span>
-                                    <span class="v" style="font-family:var(--font-display); letter-spacing:1px; color:var(--signal-cyan);">${rec.id}</span>
-                                </div>
-                                <div class="maint-data-row">
-                                    <span class="k">Billed Amount</span>
-                                    <span class="v" style="color:var(--signal-green); font-size:14px;">${rec.workshop.cost} <small style="color:var(--text-tertiary); font-size:10px;">(${rec.workshop.discountApplied})</small></span>
-                                </div>
                             </div>
                         </div>
 
                         <div class="maint-card-footer">
-                            <span style="font-size:12px; color:var(--text-secondary);">
-                                ⏱️ <strong>Next Due Milestone:</strong> ${rec.workshop.nextDue}
+                            <span style="font-size:13px; color:var(--text-secondary);">
+                                <strong>Next service:</strong> ${rec.workshop.nextDue}
                             </span>
-                            <div style="display:flex; gap:8px;">
-                                <button type="button" class="btn btn-outline btn-sm view-job-btn" data-id="${rec.id}">
-                                    📄 View Job Card
-                                </button>
-                                <a href="towing.html" class="btn btn-primary btn-sm" style="text-decoration:none;">
-                                    🎟️ Schedule Service
-                                </a>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-outline btn-sm view-job-btn" data-id="${rec.id}">View Job Card</button>
+                                <a href="towing.html" class="btn btn-sm">Book Service</a>
                             </div>
                         </div>`;
 
@@ -568,50 +514,87 @@
                 });
             }
 
-            // View Job Card Modal
+            // Clean, easy-to-read Job Card Modal
             function openJobCard(rec) {
-                jobCardPrintArea.innerHTML = 
-                    `<div style="background:rgba(255,255,255,0.03); border:1px solid var(--line-bright); border-radius:8px; padding:20px; font-family:var(--font-body);">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--line-dim); padding-bottom:14px; margin-bottom:16px;">
+                const treadPct = Math.min(100, Math.round((rec.tyre.treadDepth / 8.0) * 100));
+                const isWarning = rec.tyre.treadDepth < 3.0;
+                const treadLabel = rec.tyre.treadDepth >= 5 ? "Good condition" : rec.tyre.treadDepth >= 3 ? "Getting worn" : "Replace soon";
+
+                jobCardPrintArea.innerHTML =
+                    `<div class="job-card-sheet">
+                        <div class="job-card-head">
                             <div>
-                                <h2 style="font-family:var(--font-display); font-size:20px; color:#fff; letter-spacing:1px; margin-bottom:4px;">VELOCHECK CERTIFIED SERVICE JOB CARD</h2>
-                                <p style="font-size:12px; color:var(--signal-cyan);">TELEMETRIC TYRE MAINTENANCE PROTOCOL · LUCKNOW CENTRAL HUB</p>
+                                <h3>${rec.serviceTitle}</h3>
+                                <p>VELOCHECK Service Job Card · ${rec.formattedDate}</p>
                             </div>
-                            <div style="text-align:right;">
-                                <div style="font-family:var(--font-display); font-size:18px; font-weight:800; color:var(--signal-gold); letter-spacing:1px;">${rec.id}</div>
-                                <span style="font-size:11px; color:var(--text-tertiary);">${rec.formattedDate}</span>
+                            <div class="job-card-id">
+                                <strong>${rec.id}</strong>
+                                <span>${rec.status}</span>
                             </div>
                         </div>
 
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; font-size:13px;">
+                        <div class="job-card-summary">
                             <div>
-                                <strong style="color:var(--text-secondary); display:block; font-size:11px; text-transform:uppercase;">Vehicle &amp; Operator</strong>
-                                <div style="font-size:15px; font-weight:700; color:#fff; margin-top:2px;">${rec.vehiclePlate} (${rec.vehicleType})</div>
-                                <div style="color:var(--text-secondary); font-size:12px;">Odometer: ${rec.odometer}</div>
+                                <span>Vehicle</span>
+                                <strong>${rec.vehiclePlate} (${rec.vehicleType})</strong>
+                                <span>${rec.odometer}</span>
                             </div>
                             <div>
-                                <strong style="color:var(--text-secondary); display:block; font-size:11px; text-transform:uppercase;">Workshop Bay</strong>
-                                <div style="font-size:14px; font-weight:600; color:#fff; margin-top:2px;">${rec.workshop.name}</div>
-                                <div style="color:var(--text-secondary); font-size:12px;">${rec.workshop.address} · Bay #2</div>
+                                <span>Garage</span>
+                                <strong>${rec.workshop.name}</strong>
+                                <span>${rec.workshop.bay}</span>
+                            </div>
+                            <div>
+                                <span>Mechanic</span>
+                                <strong>${rec.workshop.technician}</strong>
+                                <span>${rec.workshop.phone}</span>
                             </div>
                         </div>
 
-                        <div style="background:rgba(0,0,0,0.4); border:1px solid var(--line-dim); border-radius:6px; padding:12px; margin-bottom:16px; font-size:13px;">
-                            <strong style="color:var(--signal-cyan); display:block; margin-bottom:8px;">Scope of Work Performed:</strong>
-                            <div style="margin-bottom:8px; color:#fff;">• ${rec.serviceTitle}</div>
-                            <div style="margin-bottom:8px; color:var(--text-secondary);">• Tyre Brand/Spec: <strong style="color:#fff;">${rec.tyre.brand}</strong> (${rec.tyre.position})</div>
-                            <div style="margin-bottom:8px; color:var(--text-secondary);">• Measured Tread Depth: <strong style="color:var(--signal-green);">${rec.tyre.treadDepth} mm</strong> | Cold Target: <strong style="color:#fff;">${rec.tyre.pressure}</strong></div>
-                            <div style="font-size:12px; color:var(--text-tertiary);">Notes: ${rec.tyre.notes}</div>
+                        <div class="job-card-section">
+                            <h4>What was done</h4>
+                            <ul class="maint-work-list">
+                                ${rec.tyre.scopeTags.map(tag => `<li>${tag}</li>`).join('')}
+                            </ul>
                         </div>
 
-                        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line-dim); padding-top:12px;">
-                            <div>
-                                <span style="font-size:11px; color:var(--text-tertiary); display:block;">Certified Master Sign-off:</span>
-                                <strong style="font-size:13px; color:#fff;">${rec.workshop.technician}</strong>
+                        <div class="job-card-section">
+                            <h4>Tyre check results</h4>
+                            <div class="maint-data-row">
+                                <span class="k">Tyres checked</span>
+                                <span class="v">${rec.tyre.position}</span>
                             </div>
-                            <div style="text-align:right;">
-                                <span style="font-size:11px; color:var(--text-tertiary); display:block;">Total Certified Billed:</span>
-                                <strong style="font-size:20px; font-family:var(--font-display); color:var(--signal-green);">${rec.workshop.cost}</strong>
+                            <div class="maint-data-row">
+                                <span class="k">Tyre brand &amp; size</span>
+                                <span class="v">${rec.tyre.brand}</span>
+                            </div>
+                            <div class="maint-data-row">
+                                <span class="k">Air pressure set</span>
+                                <span class="v">${rec.tyre.pressure}</span>
+                            </div>
+                            <div class="maint-data-row">
+                                <span class="k">Tread depth left</span>
+                                <span class="v" style="color:${isWarning ? 'var(--signal-amber)' : 'var(--signal-green)'};">${rec.tyre.treadDepth} mm — ${treadLabel} (${treadPct}%)</span>
+                            </div>
+                            <div class="tread-depth-bar" style="margin-top:8px;">
+                                <div class="tread-depth-fill ${isWarning ? 'warning' : ''}" style="width:${treadPct}%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="job-card-section">
+                            <h4>Mechanic notes</h4>
+                            <p class="job-card-note">${rec.tyre.notes}</p>
+                        </div>
+
+                        <div class="job-card-total-row">
+                            <div>
+                                <span style="font-size:12.5px; color:var(--text-tertiary); display:block;">Next service due</span>
+                                <strong style="font-size:14.5px; color:var(--text-primary);">${rec.workshop.nextDue}</strong>
+                                <div class="job-card-discount">${rec.workshop.discountApplied}</div>
+                            </div>
+                            <div class="job-card-total-amount">
+                                <span>Total paid</span>
+                                <strong>${rec.workshop.cost}</strong>
                             </div>
                         </div>
                     </div>`;
@@ -734,7 +717,7 @@
                     const u = JSON.parse(uStr);
                     const tagEl = document.getElementById("userTagline");
                     if (tagEl && u.name) {
-                        tagEl.innerHTML = `Operator 9140 · ${u.name} · <a href="homepage.html" style="color:var(--signal-cyan);text-decoration:none;">← Dashboard</a>`;
+                        tagEl.innerHTML = `${u.name} · <a href="homepage.html">Dashboard</a>`;
                     }
                 }
             } catch(e) {}

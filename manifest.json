@@ -1,22 +1,11 @@
 {
-  "name": "VELOCHECK — Tyre Health Monitor",
+  "name": "VELOCHECK — Tyre Safety & Roadside Help",
   "short_name": "VELOCHECK",
-  "description": "Tyre pressure, temperature and tread health monitoring dashboard with direct ESP32 Wi-Fi telemetry.",
+  "description": "Tyre pressure, temperature, tread depth, maintenance logs, and roadside assistance.",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#070a0f",
-  "theme_color": "#070a0f",
+  "background_color": "#f1f5fa",
+  "theme_color": "#2558b8",
   "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "assets/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "assets/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+  "icons": []
 }

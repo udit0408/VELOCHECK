@@ -6,352 +6,289 @@
     <title>Subscription &amp; Premium Plans — VELOCHECK</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#070a0f">
+    <meta name="theme-color" content="#f1f5fa">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <script src="auth-client.js"></script>
+    <script src="auth-client.js" defer></script>
     <script src="app-navigation.js" defer></script>
 </head>
 <body class="subscription-page">
     <header class="vc-header">
         <div class="vc-brand">
-            <span class="mark" style="border-color:var(--signal-gold); box-shadow:0 0 14px var(--signal-gold-glow);"></span>
+            <a href="homepage.html" class="back-link" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            <span class="mark" aria-hidden="true"></span>
             <div>
                 <h1 class="title">VELOCHECK</h1>
-                <p class="tagline" id="userTagline">Operator 9140 · Udit Veer Singh · <a href="homepage.html" style="color:var(--signal-cyan);text-decoration:none;">← Dashboard</a></p>
+                <p class="tagline" id="userTagline">Plans &amp; membership</p>
             </div>
         </div>
         <div class="vc-header-meta">
-            VIP Telemetry Tier<br>
-            <strong id="activeTierHeaderBadge" style="color:var(--signal-gold); text-shadow:0 0 10px var(--signal-gold-glow);">FREE TIER</strong>
+            Current plan
+            <strong id="activeTierHeaderBadge" style="color:var(--signal-amber);">Free</strong>
         </div>
     </header>
 
     <main class="vc-page">
-        <!-- Back Navigation & Quick Header -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-            <a href="homepage.html" class="btn btn-outline btn-sm" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
-                ← Back to Dashboard
-            </a>
-            <span style="font-size:12px; color:var(--text-secondary); font-weight:600;">
-                🔒 256-Bit Cryptographic Telemetry Protection
-            </span>
-        </div>
-
-        <!-- =========================================================
-             HOLOGRAPHIC ACTIVE MEMBERSHIP PASS CARD
-             ========================================================= -->
         <section class="vip-pass-card" id="vipPassCard">
             <div class="vip-card-header">
                 <div class="vip-card-badge">
-                    <span>👑</span>
-                    <span id="cardTierTitle">FREE OPERATOR TIER</span>
+                    <span id="cardTierTitle">Free Plan</span>
                 </div>
-                <span class="status-chip" id="cardStatusChip">ACTIVE MONITOR</span>
+                <span class="status-chip" id="cardStatusChip">Active</span>
             </div>
             <div class="vip-card-grid">
                 <div class="vip-card-item">
-                    <span class="k">Member Name</span>
+                    <span class="k">Member name</span>
                     <span class="v" id="cardMemberName">Udit Veer Singh</span>
                 </div>
                 <div class="vip-card-item">
                     <span class="k">Account ID</span>
-                    <span class="v" id="cardMemberId">VLC-9140-VIP</span>
+                    <span class="v" id="cardMemberId">VLC-9140</span>
                 </div>
                 <div class="vip-card-item">
-                    <span class="k">Towing Priority</span>
-                    <span class="v" id="cardPriorityStatus" style="color:var(--signal-cyan);">Standard Radar Queue</span>
+                    <span class="k">Towing priority</span>
+                    <span class="v" id="cardPriorityStatus" style="color:var(--signal-cyan);">Standard queue</span>
                 </div>
                 <div class="vip-card-item">
-                    <span class="k">Valid Through</span>
-                    <span class="v" id="cardValidThrough">Lifetime Standard</span>
+                    <span class="k">Valid through</span>
+                    <span class="v" id="cardValidThrough">No expiry</span>
                 </div>
             </div>
         </section>
 
-        <!-- Intro Title & Subhead -->
-        <div style="text-align:center; margin-bottom: 10px;">
-            <div class="premium-badge-tag" style="margin-bottom:8px;">
-                <span>👑</span> VELOCHECK PREMIUM SUITE <span>👑</span>
-            </div>
-            <h2 style="font-family:var(--font-display); font-size:28px; font-weight:800; letter-spacing:1px; color:#fff;">
-                Select Your Subscription Plan
+        <div style="text-align:center;">
+            <h2 style="font-family:var(--font-display); font-size:26px; font-weight:800; color:var(--text-primary);">
+                Choose a plan
             </h2>
-            <p style="font-size:14px; color:var(--text-secondary); max-width:540px; margin:6px auto 0;">
-                Empower your vehicles with zero-wait emergency towing, live AI predictive blowout warnings, and exclusive roadside repair discounts.
+            <p style="font-size:14.5px; color:var(--text-secondary); max-width:520px; margin:6px auto 0;">
+                Start free or upgrade for faster towing, more vehicles, and workshop discounts.
             </p>
         </div>
 
-        <!-- =========================================================
-             BILLING CYCLE TOGGLE
-             ========================================================= -->
         <div class="sub-billing-toggle" role="tablist" aria-label="Billing Cycle">
             <button type="button" class="sub-switch-btn active" id="btnMonthly" data-cycle="monthly">
-                Monthly Billing
+                Monthly
             </button>
             <button type="button" class="sub-switch-btn" id="btnAnnual" data-cycle="annual">
-                Annual Billing <span class="save-badge">🔥 SAVE 25%</span>
+                Annual <span class="save-badge">Save 25%</span>
             </button>
         </div>
 
-        <!-- =========================================================
-             THE 4 PLANS GRID
-             ========================================================= -->
         <div class="sub-plans-grid">
-            <!-- Plan 1: Free Operator -->
             <div class="plan-card" id="planFreeCard">
-                <div class="plan-name">
-                    <span>🛡️</span> Free Operator
-                </div>
-                <p class="plan-desc">Standard real-time tyre pressure &amp; temperature monitoring for daily city commuters.</p>
+                <div class="plan-name">Free</div>
+                <p class="plan-desc">Basic tyre pressure and temperature checks for one vehicle.</p>
                 <div class="plan-pricing">
                     <span class="plan-price-num">₹0</span>
-                    <span class="plan-price-cycle">/ forever</span>
-                    <div class="plan-savings-pill" style="color:var(--text-tertiary);">No credit card required</div>
+                    <span class="plan-price-cycle"> / forever</span>
+                    <div class="plan-savings-pill">No card required</div>
                 </div>
                 <ul class="plan-features-list">
-                    <li><span class="feat-icon">✓</span> Direct ESP32 Wi-Fi Telemetry</li>
-                    <li><span class="feat-icon">✓</span> 1 Vehicle Registered (Bike or Car)</li>
-                    <li><span class="feat-icon">✓</span> Standard Towing Truck Dispatch</li>
-                    <li><span class="feat-icon">✓</span> Manual Tyre Centre Shop Finder</li>
-                    <li><span class="feat-icon">✓</span> Critical Pressure Alert Notifications</li>
+                    <li><span class="feat-icon">✓</span> Direct Wi-Fi sensor connection</li>
+                    <li><span class="feat-icon">✓</span> 1 vehicle (bike or car)</li>
+                    <li><span class="feat-icon">✓</span> Standard towing dispatch</li>
+                    <li><span class="feat-icon">✓</span> Nearby tyre shop finder</li>
+                    <li><span class="feat-icon">✓</span> Low-pressure alerts</li>
                 </ul>
                 <button type="button" class="plan-btn active-plan" id="btnPlanFree" disabled>
-                    ✓ Current Active Plan
+                    Current Plan
                 </button>
             </div>
 
-            <!-- Plan 2: Velocheck Pro (RECOMMENDED / MOST POPULAR) -->
             <div class="plan-card popular" id="planProCard">
-                <div class="plan-badge-top">⭐ MOST POPULAR &amp; RECOMMENDED</div>
-                <div class="plan-name" style="color:var(--signal-cyan);">
-                    <span>⚡</span> Velocheck Pro
-                </div>
-                <p class="plan-desc">Essential high-priority roadside assistance, zero-wait dispatches, and multi-vehicle garage sync.</p>
+                <div class="plan-name" style="color:var(--signal-cyan);">Velocheck Pro</div>
+                <p class="plan-desc">Recommended. Faster towing and coverage for up to 3 vehicles.</p>
                 <div class="plan-pricing">
                     <span class="plan-price-num" id="proPriceDisplay">₹299</span>
-                    <span class="plan-price-cycle" id="proCycleDisplay">/ month</span>
+                    <span class="plan-price-cycle" id="proCycleDisplay"> / month</span>
                     <div class="plan-savings-pill" id="proSavingsDisplay">Billed monthly · Cancel anytime</div>
                 </div>
                 <ul class="plan-features-list">
-                    <li><span class="feat-icon">✓</span> <strong>Zero-Wait Priority Towing Dispatches</strong> (Fast-Track Queue)</li>
-                    <li><span class="feat-icon">✓</span> <strong>AI Predictive Tread Depth &amp; Blowout Alerts</strong></li>
-                    <li><span class="feat-icon">✓</span> Up to 3 Vehicles Monitored (Bikes, Cars, SUVs)</li>
-                    <li><span class="feat-icon">✓</span> <strong>15% Flat Discount</strong> at Velocheck Pitstops</li>
-                    <li><span class="feat-icon">✓</span> Free 4-Digit VIP Fast-Pass Security Tokens</li>
-                    <li><span class="feat-icon">✓</span> Direct SMS &amp; Mobile Phone Pass Confirmations</li>
-                    <li><span class="feat-icon">✓</span> 24/7 Dedicated Roadside Concierge Hotline</li>
+                    <li><span class="feat-icon">✓</span> Priority towing dispatch</li>
+                    <li><span class="feat-icon">✓</span> Early tread wear &amp; pressure warnings</li>
+                    <li><span class="feat-icon">✓</span> Up to 3 vehicles</li>
+                    <li><span class="feat-icon">✓</span> 15% off at partner workshops</li>
+                    <li><span class="feat-icon">✓</span> Fast-pass booking tokens</li>
+                    <li><span class="feat-icon">✓</span> 24/7 roadside helpline</li>
                 </ul>
                 <button type="button" class="plan-btn primary" id="btnPlanPro" onclick="openCheckoutModal('PRO')">
-                    ⚡ Upgrade to Pro
+                    Upgrade to Pro
                 </button>
             </div>
 
-            <!-- Plan 3: Velocheck Titanium / Ultra (FAMILY & HIGHWAY) -->
             <div class="plan-card titanium" id="planTitaniumCard">
-                <div class="plan-badge-top">👑 VIP COMPLETE PROTECTION</div>
-                <div class="plan-name" style="color:var(--signal-gold);">
-                    <span>👑</span> Titanium VIP
-                </div>
-                <p class="plan-desc">For roadtrippers, multi-vehicle families, and performance cars wanting absolute roadside peace of mind.</p>
+                <div class="plan-name" style="color:var(--signal-amber);">Titanium</div>
+                <p class="plan-desc">For families and highway drivers with up to 6 vehicles.</p>
                 <div class="plan-pricing">
                     <span class="plan-price-num" id="titaniumPriceDisplay">₹699</span>
-                    <span class="plan-price-cycle" id="titaniumCycleDisplay">/ month</span>
-                    <div class="plan-savings-pill" id="titaniumSavingsDisplay">Billed monthly · Zero deductible</div>
+                    <span class="plan-price-cycle" id="titaniumCycleDisplay"> / month</span>
+                    <div class="plan-savings-pill" id="titaniumSavingsDisplay">Billed monthly · No deductible</div>
                 </div>
                 <ul class="plan-features-list">
-                    <li><span class="feat-icon">✓</span> <strong>Everything in Pro Tier Included</strong></li>
-                    <li><span class="feat-icon">✓</span> <strong>Unlimited Free Emergency Towing Dispatches</strong> (50km/incident)</li>
-                    <li><span class="feat-icon">✓</span> Up to 6 Vehicles Monitored (Full Garage)</li>
-                    <li><span class="feat-icon">✓</span> Complimentary Annual 4-Wheel High-Speed Laser Balancing</li>
-                    <li><span class="feat-icon">✓</span> Free Lifetime Nitrogen Fills at all hubs</li>
-                    <li><span class="feat-icon">✓</span> Satellite / Offline Telemetry Sync</li>
-                    <li><span class="feat-icon">✓</span> Personal Master Mechanic on Speed Dial</li>
+                    <li><span class="feat-icon">✓</span> Everything in Pro</li>
+                    <li><span class="feat-icon">✓</span> Unlimited towing (50 km per trip)</li>
+                    <li><span class="feat-icon">✓</span> Up to 6 vehicles</li>
+                    <li><span class="feat-icon">✓</span> Free annual wheel balancing</li>
+                    <li><span class="feat-icon">✓</span> Free nitrogen refills at partner hubs</li>
                 </ul>
                 <button type="button" class="plan-btn gold" id="btnPlanTitanium" onclick="openCheckoutModal('TITANIUM')">
-                    👑 Upgrade to Titanium
+                    Upgrade to Titanium
                 </button>
             </div>
 
-            <!-- Plan 4: Commercial Fleet / Enterprise -->
             <div class="plan-card fleet" id="planFleetCard">
-                <div class="plan-badge-top">🚛 LOGISTICS &amp; HEAVY CARGO</div>
-                <div class="plan-name" style="color:var(--signal-purple);">
-                    <span>🚛</span> Commercial Fleet
-                </div>
-                <p class="plan-desc">Heavy cargo trucks, logistics operators, and commercial delivery fleets needing multi-driver telemetry.</p>
+                <div class="plan-name" style="color:var(--signal-purple);">Commercial Fleet</div>
+                <p class="plan-desc">For businesses, delivery vans, and heavy cargo vehicles.</p>
                 <div class="plan-pricing">
                     <span class="plan-price-num" id="fleetPriceDisplay">₹1,999</span>
-                    <span class="plan-price-cycle" id="fleetCycleDisplay">/ month</span>
-                    <div class="plan-savings-pill" id="fleetSavingsDisplay">Corporate GST Invoicing included</div>
+                    <span class="plan-price-cycle" id="fleetCycleDisplay"> / month</span>
+                    <div class="plan-savings-pill" id="fleetSavingsDisplay">GST invoicing included</div>
                 </div>
                 <ul class="plan-features-list">
-                    <li><span class="feat-icon">✓</span> <strong>Everything in Titanium Tier Included</strong></li>
-                    <li><span class="feat-icon">✓</span> Dedicated Heavy Cargo &amp; Hydraulic Lift Fleet Support</li>
-                    <li><span class="feat-icon">✓</span> Unlimited Commercial Vehicles Fleet Dashboard</li>
-                    <li><span class="feat-icon">✓</span> Logistics Dispatch API &amp; Webhook Integration</li>
-                    <li><span class="feat-icon">✓</span> Dedicated Corporate Safety Account Manager</li>
-                    <li><span class="feat-icon">✓</span> Regulatory Road Safety Compliance Reports</li>
+                    <li><span class="feat-icon">✓</span> Everything in Titanium</li>
+                    <li><span class="feat-icon">✓</span> Heavy vehicle towing support</li>
+                    <li><span class="feat-icon">✓</span> Unlimited vehicles</li>
+                    <li><span class="feat-icon">✓</span> Dedicated account manager</li>
+                    <li><span class="feat-icon">✓</span> Monthly compliance reports</li>
                 </ul>
                 <button type="button" class="plan-btn purple" id="btnPlanFleet" onclick="openCheckoutModal('FLEET')">
-                    🚛 Activate Fleet Plan
+                    Choose Fleet Plan
                 </button>
             </div>
         </div>
 
-        <!-- =========================================================
-             FEATURE COMPARISON MATRIX
-             ========================================================= -->
-        <section class="panel" style="margin-top:10px;">
-            <h3 style="font-family:var(--font-display); font-size:20px; font-weight:700; letter-spacing:1px; color:#fff; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-                <span>📊</span> Detailed Plan Comparison Matrix
+        <section class="panel">
+            <h3 style="font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--text-primary); margin-bottom:14px;">
+                Plan comparison
             </h3>
             <div class="sub-table-wrap">
                 <table class="sub-table">
                     <thead>
                         <tr>
-                            <th style="min-width:180px;">Core Capabilities</th>
-                            <th>Free Operator</th>
-                            <th style="color:var(--signal-cyan);">Velocheck Pro</th>
-                            <th style="color:var(--signal-gold);">Titanium VIP</th>
-                            <th style="color:var(--signal-purple);">Commercial Fleet</th>
+                            <th style="min-width:180px;">Feature</th>
+                            <th>Free</th>
+                            <th style="color:var(--signal-cyan);">Pro</th>
+                            <th style="color:var(--signal-amber);">Titanium</th>
+                            <th style="color:var(--signal-purple);">Fleet</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>Towing Dispatch Speed</strong></td>
-                            <td>Standard Queue (~25m)</td>
-                            <td style="color:var(--signal-cyan); font-weight:700;">⚡ Instant Priority (~10m)</td>
-                            <td style="color:var(--signal-gold); font-weight:700;">⚡ VIP Zero-Wait (~8m)</td>
-                            <td style="color:var(--signal-purple); font-weight:700;">Dedicated Heavy Unit</td>
+                            <td><strong>Towing response time</strong></td>
+                            <td>Standard (~25 min)</td>
+                            <td style="color:var(--signal-cyan); font-weight:600;">Priority (~10 min)</td>
+                            <td style="color:var(--signal-amber); font-weight:600;">Fastest (~8 min)</td>
+                            <td style="color:var(--signal-purple); font-weight:600;">Dedicated unit</td>
                         </tr>
                         <tr>
-                            <td><strong>Covered Towing Dispatches</strong></td>
-                            <td>Pay Per Dispatch</td>
-                            <td>3 Included Passes / yr</td>
-                            <td style="color:var(--signal-gold); font-weight:700;">Unlimited (50km/call)</td>
-                            <td style="color:var(--signal-purple); font-weight:700;">Unlimited Commercial</td>
+                            <td><strong>Included towing trips</strong></td>
+                            <td>Pay per trip</td>
+                            <td>3 trips / year</td>
+                            <td>Unlimited (50 km)</td>
+                            <td>Unlimited</td>
                         </tr>
                         <tr>
-                            <td><strong>Vehicles Monitored</strong></td>
-                            <td>1 Vehicle</td>
-                            <td>Up to 3 Vehicles</td>
-                            <td>Up to 6 Vehicles</td>
-                            <td>Unlimited Fleet</td>
+                            <td><strong>Vehicles</strong></td>
+                            <td>1</td>
+                            <td>Up to 3</td>
+                            <td>Up to 6</td>
+                            <td>Unlimited</td>
                         </tr>
                         <tr>
-                            <td><strong>AI Predictive Tread &amp; Blowout</strong></td>
-                            <td>✕ None</td>
-                            <td style="color:var(--signal-cyan); font-weight:700;">✓ Active AI Radar</td>
-                            <td style="color:var(--signal-gold); font-weight:700;">✓ Real-time Laser Depth</td>
-                            <td style="color:var(--signal-purple); font-weight:700;">✓ Fleet Machine Learning</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Pitstop Tyre Center Discount</strong></td>
+                            <td><strong>Workshop discount</strong></td>
                             <td>0%</td>
-                            <td style="color:var(--signal-cyan); font-weight:700;">15% Flat Off</td>
-                            <td style="color:var(--signal-gold); font-weight:700;">20% Flat Off</td>
-                            <td style="color:var(--signal-purple); font-weight:700;">Wholesale Fleet Rates</td>
+                            <td>15% off</td>
+                            <td>20% off</td>
+                            <td>Fleet rates</td>
                         </tr>
                         <tr>
-                            <td><strong>Free Annual Wheel Balancing</strong></td>
-                            <td>✕</td>
-                            <td>✕</td>
-                            <td style="color:var(--signal-gold); font-weight:700;">✓ 4-Wheel Complete</td>
-                            <td style="color:var(--signal-purple); font-weight:700;">✓ Bi-Annual All Axles</td>
+                            <td><strong>Free wheel balancing</strong></td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>Annual</td>
+                            <td>Twice a year</td>
                         </tr>
                         <tr>
-                            <td><strong>Support SLA</strong></td>
-                            <td>Community Support</td>
-                            <td>24/7 Priority Hotline</td>
-                            <td>Personal Speed Dial</td>
-                            <td>Dedicated Account Exec</td>
+                            <td><strong>Support</strong></td>
+                            <td>Standard</td>
+                            <td>24/7 helpline</td>
+                            <td>Direct mechanic line</td>
+                            <td>Account manager</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- =========================================================
-             FREQUENTLY ASKED QUESTIONS (FAQ)
-             ========================================================= -->
-        <section class="panel" style="margin-top:20px;">
-            <h3 style="font-family:var(--font-display); font-size:20px; font-weight:700; letter-spacing:1px; color:#fff; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
-                <span>💬</span> Frequently Asked Questions
+        <section class="panel">
+            <h3 style="font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--text-primary); margin-bottom:14px;">
+                Frequently asked questions
             </h3>
-            <div style="display:flex; flex-direction:column; gap:12px;">
-                <details style="background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 16px;">
-                    <summary style="font-weight:700; color:#fff; cursor:pointer; font-size:14px;">Can I change or cancel my subscription at any time?</summary>
-                    <p style="font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.5;">
-                        Yes! There are no lock-in commitments. If you cancel, your premium benefits remain active until the end of your current billing cycle, after which your account safely defaults to the Free Operator tier.
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <details style="background:var(--bg-canvas); border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 16px;">
+                    <summary style="font-weight:600; color:var(--text-primary); cursor:pointer; font-size:14px;">Can I change or cancel anytime?</summary>
+                    <p style="font-size:13.5px; color:var(--text-secondary); margin-top:8px; line-height:1.55;">
+                        Yes. There is no lock-in. If you cancel, your benefits stay active until the end of your current billing period and then return to the Free plan.
                     </p>
                 </details>
-                <details style="background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 16px;">
-                    <summary style="font-weight:700; color:#fff; cursor:pointer; font-size:14px;">How does priority towing dispatch work?</summary>
-                    <p style="font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.5;">
-                        Pro and Titanium members have their service tokens flagged with high-priority telemetry routing. Nearby towing drivers (Neeraj, Shivam, Sameer, Ajeet, Raghu) receive immediate push telemetry with GPS lock and bypass the standard queue.
+                <details style="background:var(--bg-canvas); border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 16px;">
+                    <summary style="font-weight:600; color:var(--text-primary); cursor:pointer; font-size:14px;">How does priority towing work?</summary>
+                    <p style="font-size:13.5px; color:var(--text-secondary); margin-top:8px; line-height:1.55;">
+                        Pro and Titanium bookings are flagged as priority so nearby tow operators respond first.
                     </p>
                 </details>
-                <details style="background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 16px;">
-                    <summary style="font-weight:700; color:#fff; cursor:pointer; font-size:14px;">Can I monitor both bikes and cars under one Pro plan?</summary>
-                    <p style="font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.5;">
-                        Absolutely. The Pro plan permits up to 3 vehicles across all types (Bike, Heavy Cargo, Hatchback, Mini SUV, and SUV). You can switch between vehicles seamlessly on the dashboard.
+                <details style="background:var(--bg-canvas); border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 16px;">
+                    <summary style="font-weight:600; color:var(--text-primary); cursor:pointer; font-size:14px;">Can I track both bikes and cars on one plan?</summary>
+                    <p style="font-size:13.5px; color:var(--text-secondary); margin-top:8px; line-height:1.55;">
+                        Yes. Pro covers up to 3 vehicles across bikes, cars, and SUVs.
                     </p>
                 </details>
             </div>
         </section>
     </main>
 
-    <!-- =========================================================
-         CHECKOUT & ACTIVATION MODAL
-         ========================================================= -->
     <div class="sub-modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalPlanTitle">
         <div class="sub-modal">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--line-dim); padding-bottom:10px;">
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:22px;">💎</span>
-                    <h3 id="modalPlanTitle" style="font-family:var(--font-display); font-size:18px; color:#fff; letter-spacing:1px;">Upgrade to Velocheck Pro</h3>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" id="closeModalBtn" style="padding:4px 8px;">✕</button>
+            <div class="vc-modal-head">
+                <h3 id="modalPlanTitle" class="vc-modal-title">Upgrade to Velocheck Pro</h3>
+                <button type="button" class="vc-modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
             </div>
 
-            <div style="background:rgba(0,229,255,0.06); border:1px solid var(--signal-cyan); border-radius:var(--radius-sm); padding:14px; margin-bottom:16px;">
+            <div style="background:var(--signal-cyan-subtle); border:1px solid rgba(14,165,233,0.35); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:16px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:13px; color:var(--text-secondary);">Subscription Amount</span>
-                    <strong id="modalPlanPrice" style="font-family:var(--font-display); font-size:24px; color:#fff;">₹299</strong>
+                    <span style="font-size:13.5px; color:var(--text-secondary);">Amount</span>
+                    <strong id="modalPlanPrice" style="font-family:var(--font-display); font-size:24px; color:var(--text-primary); font-variant-numeric:tabular-nums;">₹299</strong>
                 </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-                    <span style="font-size:12px; color:var(--text-tertiary);" id="modalCycleLabel">Billed Monthly</span>
-                    <span style="font-size:11px; color:var(--signal-green); font-weight:700;">Zero Processing Fee</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; gap:8px;">
+                    <span style="font-size:12.5px; color:var(--text-secondary);" id="modalCycleLabel">Billed monthly</span>
+                    <span style="font-size:12px; color:var(--signal-green); font-weight:600;">No extra fee</span>
                 </div>
             </div>
 
-            <div style="margin-bottom:16px;">
-                <label style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px; display:block;">Select Preferred Payment Method</label>
+            <div style="margin-bottom:18px;">
+                <label style="font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:8px; display:block;">Payment method</label>
                 <div style="display:flex; flex-direction:column; gap:8px;">
-                    <label style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.04); border:1px solid var(--line); padding:10px 14px; border-radius:6px; cursor:pointer;">
-                        <input type="radio" name="payMethod" value="UPI" checked style="accent-color:var(--signal-cyan);">
-                        <span style="font-size:13px; font-weight:600; color:#fff;">⚡ UPI Instant Pay (GPay, PhonePe, Paytm, BHIM)</span>
+                    <label style="display:flex; align-items:center; gap:10px; background:var(--bg-canvas); border:1px solid var(--line); padding:11px 14px; border-radius:8px; cursor:pointer;">
+                        <input type="radio" name="payMethod" value="UPI" checked style="accent-color:var(--signal-cyan); width:auto; min-height:auto;">
+                        <span style="font-size:13.5px; font-weight:500;">UPI (GPay, PhonePe, Paytm, BHIM)</span>
                     </label>
-                    <label style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.04); border:1px solid var(--line); padding:10px 14px; border-radius:6px; cursor:pointer;">
-                        <input type="radio" name="payMethod" value="CARD" style="accent-color:var(--signal-cyan);">
-                        <span style="font-size:13px; font-weight:600; color:#fff;">💳 Credit / Debit Card (Visa, Mastercard, RuPay)</span>
+                    <label style="display:flex; align-items:center; gap:10px; background:var(--bg-canvas); border:1px solid var(--line); padding:11px 14px; border-radius:8px; cursor:pointer;">
+                        <input type="radio" name="payMethod" value="CARD" style="accent-color:var(--signal-cyan); width:auto; min-height:auto;">
+                        <span style="font-size:13.5px; font-weight:500;">Credit / Debit Card</span>
                     </label>
-                    <label style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.04); border:1px solid var(--line); padding:10px 14px; border-radius:6px; cursor:pointer;">
-                        <input type="radio" name="payMethod" value="NETBANKING" style="accent-color:var(--signal-cyan);">
-                        <span style="font-size:13px; font-weight:600; color:#fff;">🏦 Net Banking (All Major Indian Banks)</span>
+                    <label style="display:flex; align-items:center; gap:10px; background:var(--bg-canvas); border:1px solid var(--line); padding:11px 14px; border-radius:8px; cursor:pointer;">
+                        <input type="radio" name="payMethod" value="NETBANKING" style="accent-color:var(--signal-cyan); width:auto; min-height:auto;">
+                        <span style="font-size:13.5px; font-weight:500;">Net Banking</span>
                     </label>
                 </div>
             </div>
 
-            <div style="display:flex; gap:10px;">
-                <button type="button" class="btn btn-primary" id="confirmActivationBtn" style="flex:1; padding:12px;">
-                    ⚡ CONFIRM &amp; ACTIVATE PLAN
-                </button>
-            </div>
-            <p style="font-size:11px; color:var(--text-tertiary); text-align:center; margin-top:10px;">
-                Instant telemetry activation · Auto-renew can be managed anytime
+            <button type="button" class="btn btn-block" id="confirmActivationBtn">Confirm &amp; Activate Plan</button>
+            <p style="font-size:12px; color:var(--text-tertiary); text-align:center; margin-top:10px;">
+                Demo checkout — saves your selected plan locally in this browser.
             </p>
         </div>
     </div>
@@ -449,48 +386,48 @@
                 });
 
                 if (currentTier === "PRO") {
-                    cardTierTitle.textContent = "VELOCHECK PRO MEMBER";
+                    cardTierTitle.textContent = "Velocheck Pro";
                     cardTierTitle.style.color = "var(--signal-cyan)";
-                    cardStatusChip.textContent = "PRO VIP ACTIVE";
+                    cardStatusChip.textContent = "Pro active";
                     cardStatusChip.className = "status-chip";
-                    cardPriorityStatus.textContent = "⚡ Fast-Track Queue (< 10m)";
-                    cardValidThrough.textContent = "Active (Next Renewal in 30d)";
-                    activeTierHeaderBadge.textContent = "PRO ACTIVE";
+                    cardPriorityStatus.textContent = "Priority (~10 min)";
+                    cardValidThrough.textContent = "Next renewal in 30 days";
+                    activeTierHeaderBadge.textContent = "Pro";
                     activeTierHeaderBadge.style.color = "var(--signal-cyan)";
-                    btnPlanPro.textContent = "✓ Current Plan Active";
+                    btnPlanPro.textContent = "Current Plan";
                     btnPlanPro.classList.add("active-plan");
                     btnPlanPro.disabled = true;
                 } else if (currentTier === "TITANIUM") {
-                    cardTierTitle.textContent = "TITANIUM VIP SUPREME";
-                    cardTierTitle.style.color = "var(--signal-gold)";
-                    cardStatusChip.textContent = "TITANIUM VIP";
+                    cardTierTitle.textContent = "Titanium";
+                    cardTierTitle.style.color = "var(--signal-amber)";
+                    cardStatusChip.textContent = "Titanium active";
                     cardStatusChip.className = "status-chip warn";
-                    cardPriorityStatus.textContent = "👑 Zero-Wait Priority (< 8m)";
-                    cardValidThrough.textContent = "Active Annual Pass";
-                    activeTierHeaderBadge.textContent = "TITANIUM VIP";
-                    activeTierHeaderBadge.style.color = "var(--signal-gold)";
-                    btnPlanTitanium.textContent = "✓ Current Plan Active";
+                    cardPriorityStatus.textContent = "Fastest (~8 min)";
+                    cardValidThrough.textContent = "Active";
+                    activeTierHeaderBadge.textContent = "Titanium";
+                    activeTierHeaderBadge.style.color = "var(--signal-amber)";
+                    btnPlanTitanium.textContent = "Current Plan";
                     btnPlanTitanium.classList.add("active-plan");
                     btnPlanTitanium.disabled = true;
                 } else if (currentTier === "FLEET") {
-                    cardTierTitle.textContent = "COMMERCIAL FLEET SUITE";
+                    cardTierTitle.textContent = "Commercial Fleet";
                     cardTierTitle.style.color = "var(--signal-purple)";
-                    cardStatusChip.textContent = "FLEET ACTIVE";
+                    cardStatusChip.textContent = "Fleet active";
                     cardStatusChip.className = "status-chip";
-                    cardPriorityStatus.textContent = "🚛 Dedicated Heavy Cargo Logistics";
-                    cardValidThrough.textContent = "Corporate Active";
-                    activeTierHeaderBadge.textContent = "FLEET ACTIVE";
+                    cardPriorityStatus.textContent = "Dedicated fleet unit";
+                    cardValidThrough.textContent = "Active";
+                    activeTierHeaderBadge.textContent = "Fleet";
                     activeTierHeaderBadge.style.color = "var(--signal-purple)";
-                    btnPlanFleet.textContent = "✓ Current Plan Active";
+                    btnPlanFleet.textContent = "Current Plan";
                     btnPlanFleet.classList.add("active-plan");
                     btnPlanFleet.disabled = true;
                 } else {
-                    cardTierTitle.textContent = "FREE OPERATOR TIER";
-                    cardStatusChip.textContent = "STANDARD MONITOR";
-                    cardPriorityStatus.textContent = "Standard Radar Queue";
-                    cardValidThrough.textContent = "Lifetime Standard";
-                    activeTierHeaderBadge.textContent = "FREE TIER";
-                    btnPlanFree.textContent = "✓ Current Active Plan";
+                    cardTierTitle.textContent = "Free Plan";
+                    cardStatusChip.textContent = "Active";
+                    cardPriorityStatus.textContent = "Standard queue";
+                    cardValidThrough.textContent = "No expiry";
+                    activeTierHeaderBadge.textContent = "Free";
+                    btnPlanFree.textContent = "Current Plan";
                     btnPlanFree.classList.add("active-plan");
                     btnPlanFree.disabled = true;
                 }
@@ -535,7 +472,7 @@
             // Confirm Activation
             confirmActivationBtn.addEventListener("click", function() {
                 confirmActivationBtn.disabled = true;
-                confirmActivationBtn.textContent = "⚡ ACTIVATING CRYPTOGRAPHIC PASS...";
+                confirmActivationBtn.textContent = "Activating plan...";
 
                 setTimeout(() => {
                     localStorage.setItem("velocheck_subscription_tier", selectedPlanId);
@@ -545,11 +482,11 @@
                     checkoutModal.classList.remove("open");
                     document.body.style.overflow = "";
                     confirmActivationBtn.disabled = false;
-                    confirmActivationBtn.textContent = "⚡ CONFIRM & ACTIVATE PLAN";
+                    confirmActivationBtn.textContent = "Confirm & Activate Plan";
 
                     renderCurrentSubscription();
-                    alert(`🎉 Congratulations! Your Velocheck ${PRICING[selectedPlanId].title} is now ACTIVE! Priority dispatches and AI features are now unlocked on your dashboard.`);
-                }, 900);
+                    alert(`Your ${PRICING[selectedPlanId].title} plan is now active.`);
+                }, 600);
             });
 
             renderCurrentSubscription();

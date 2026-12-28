@@ -1,4 +1,4 @@
-const CACHE_NAME = "velocheck-v16";
+const CACHE_NAME = "velocheck-v19";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,6 @@ const ASSETS = [
   "./auth.html",
   "./subscription.html",
   "./maintenance.html",
-  "./index (1).html",
   "./auth-client.js",
   "./ai-assistant.js",
   "./towing.html",
@@ -17,6 +16,8 @@ const ASSETS = [
   "./notification.html",
   "./registeration.html",
   "./style.css",
+  "./leaflet.css",
+  "./leaflet.js",
   "./gauge.js",
   "./live-dashboard.js",
   "./app-navigation.js",

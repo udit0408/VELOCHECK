@@ -6,76 +6,58 @@
     <title>Settings — VELOCHECK</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#070a0f">
+    <meta name="theme-color" content="#f1f5fa">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="app-navigation.js" defer></script>
+    <script src="auth-client.js" defer></script>
     <style>
         .danger-panel {
-            border: 1px solid rgba(255, 59, 48, 0.4) !important;
-            background: rgba(255, 59, 48, 0.03) !important;
-            box-shadow: 0 0 20px rgba(255, 59, 48, 0.08);
+            border-color: rgba(239, 68, 68, 0.38);
+            background: rgba(239, 68, 68, 0.05);
         }
         .danger-panel .panel-label {
-            color: var(--signal-red) !important;
-        }
-        .btn-danger {
-            background: #ff3b30 !important;
-            color: #ffffff !important;
-            border: 1px solid #ff3b30 !important;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            transition: all 0.2s ease;
-        }
-        .btn-danger:hover {
-            background: #d32f2f !important;
-            box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+            color: var(--signal-red);
         }
         .status-msg {
             margin-top: 10px;
-            font-size: 12px;
+            font-size: 13px;
             text-align: center;
             min-height: 18px;
             font-weight: 600;
         }
         .account-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            background: rgba(0, 229, 255, 0.1);
-            border: 1px solid rgba(0, 229, 255, 0.3);
-            border-radius: 20px;
-            font-size: 11px;
+            font-size: 12.5px;
             color: var(--signal-cyan);
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
+            font-weight: 600;
         }
         .user-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 14px;
-            background: rgba(9, 13, 19, 0.7);
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg-canvas);
             border: 1px solid var(--line);
             border-radius: 8px;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
     </style>
 </head>
-<script src="app-navigation.js"></script>
-<script src="auth-client.js"></script>
 <body>
     <header class="vc-header">
         <div class="vc-brand">
-            <span class="mark"></span>
+            <a href="homepage.html" class="back-link" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            <span class="mark" aria-hidden="true"></span>
             <div>
                 <h1 class="title">VELOCHECK</h1>
-                <p class="tagline">System &amp; Security Settings</p>
+                <p class="tagline">Account &amp; device settings</p>
             </div>
         </div>
-        <a href="homepage.html" class="icon-btn" style="text-decoration:none;">←</a>
     </header>
 
     <main class="vc-page-narrow">
@@ -92,7 +74,7 @@
             <div id="loggedInView">
                 <div class="user-card">
                     <div>
-                        <div id="userNameDisplay" style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff;">
+                        <div id="userNameDisplay" style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text-primary);">
                             Loading operator...
                         </div>
                         <div id="userContactDisplay" style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">
@@ -110,7 +92,7 @@
                 <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
                     You are currently using guest mode. Sign in to sync your vehicles and manage security.
                 </p>
-                <a href="auth.html" class="btn btn-block" style="text-decoration: none;">SIGN IN / REGISTER →</a>
+                <a href="auth.html" class="btn btn-block">Sign In / Register</a>
             </div>
         </section>
 
@@ -197,7 +179,7 @@
             </div>
 
             <button type="button" id="pingBtn" class="btn btn-block" onclick="testConnection()">
-                ⚡ Ping ESP32 Connection
+                Test ESP32 Connection
             </button>
             <div id="pingResult" class="status-msg"></div>
         </section>
@@ -231,12 +213,11 @@
              6. ABOUT SYSTEM
              ============================================================ -->
         <section class="panel" style="margin-top: 18px;">
-            <p class="panel-label">About System</p>
+            <p class="panel-label">About this app</p>
             <ul class="kv-list">
-                <li class="kv-row"><span class="k">App Version</span><span class="v">2.5.0-security-hardened</span></li>
-                <li class="kv-row"><span class="k">Protocol</span><span class="v">HTTP / REST JSON (CORS)</span></li>
-                <li class="kv-row"><span class="k">Security Architecture</span><span class="v">Row-Level Security (RLS) + Bcrypt</span></li>
-                <li class="kv-row"><span class="k">Predictor Model</span><span class="v">Ordinary Least Squares Trend</span></li>
+                <li class="kv-row"><span class="k">Version</span><span class="v">2.5</span></li>
+                <li class="kv-row"><span class="k">Sensor connection</span><span class="v">Direct Wi-Fi (HTTP)</span></li>
+                <li class="kv-row"><span class="k">Offline fallback</span><span class="v">Optional demo mode</span></li>
             </ul>
         </section>
     </main>

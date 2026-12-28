@@ -3,179 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070a0f">
-  <title>VELOCHECK — Security &amp; Authentication</title>
+  <meta name="theme-color" content="#f1f5fa">
+  <title>VELOCHECK — Sign in &amp; Register</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .auth-shell{width:min(100% - 32px,480px);margin:auto;padding:26px 0 46px;flex:1;display:flex;flex-direction:column;justify-content:center}
-    .auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px;text-align:left}
-    .auth-brand .mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--signal-cyan),#0077ff);box-shadow:0 0 18px var(--signal-cyan-glow);position:relative;display:inline-block;flex-shrink:0}
-    .auth-brand .mark:after{content:"";position:absolute;inset:8px;border:2px solid white;border-radius:4px}
-    .auth-brand h1{font-family:var(--font-display);font-size:30px;letter-spacing:2px;color:#fff;line-height:1.1}
-    .auth-brand p{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-secondary);margin-top:4px}
+    .auth-shell{width:min(100% - 32px,480px);margin:auto;padding:28px 0 48px;flex:1;display:flex;flex-direction:column;justify-content:center}
+    .auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;text-align:left}
+    .auth-brand .mark{width:40px;height:40px;border-radius:10px;background:var(--signal-cyan);position:relative;display:inline-block;flex-shrink:0}
+    .auth-brand .mark:after{content:"";position:absolute;inset:8px;border:2px solid #fff;border-radius:4px}
+    .auth-brand h1{font-family:var(--font-display);font-size:28px;letter-spacing:.6px;color:var(--text-primary);line-height:1.1}
+    .auth-brand p{font-size:13px;color:var(--text-secondary);margin-top:3px}
     .auth-card{padding:26px 24px;position:relative}
     .auth-heading{text-align:center;margin-bottom:18px}
-    .auth-heading h2{font-family:var(--font-display);font-size:25px;letter-spacing:.8px;color:#fff}
-    .auth-heading p{font-size:13px;color:var(--text-secondary);margin-top:5px}
-    .auth-tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:20px}
-    .auth-tab{flex:1;background:transparent;border:0;border-bottom:2px solid transparent;padding:12px 8px;color:var(--text-secondary);font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .2s ease}
-    .auth-tab.active{color:var(--signal-cyan);border-bottom-color:var(--signal-cyan)}
-    .auth-form{display:none;flex-direction:column;gap:15px}
-    .auth-form.active{display:flex}
-    
-    /* Email vs Phone Method Switcher */
-    .auth-method-toggle {
-        display: flex;
-        background: rgba(9, 13, 19, 0.7);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 3px;
-        gap: 4px;
-        margin-bottom: 4px;
-    }
-    .method-btn {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-        padding: 8px 10px;
-        background: transparent;
-        border: 0;
-        border-radius: 6px;
-        color: var(--text-secondary);
-        font-family: var(--font-display);
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-    .method-btn:hover {
-        color: #fff;
-    }
-    .method-btn.active {
-        background: rgba(0, 229, 255, 0.15);
-        color: var(--signal-cyan);
-        box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
-    }
-
-    .field{display:flex;flex-direction:column;gap:6px}
-    .field label{font-size:12px;color:var(--text-secondary);font-weight:600}
-    .field input{width:100%;background:rgba(9,13,19,.9);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:#fff;font:14px var(--font-body);outline:none;transition:border-color .2s, box-shadow .2s}
-    .field input:focus{border-color:var(--signal-cyan);box-shadow:0 0 12px rgba(0,229,255,.2)}
-    
-    /* Phone input with country code */
-    .phone-input-wrap {
-        display: flex;
-        align-items: center;
-        background: rgba(9, 13, 19, 0.9);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        overflow: hidden;
-        transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .phone-input-wrap:focus-within {
-        border-color: var(--signal-cyan);
-        box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
-    }
-    .phone-prefix {
-        padding: 12px 14px;
-        background: rgba(255, 255, 255, 0.04);
-        border-right: 1px solid var(--line);
-        color: var(--signal-cyan);
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 14px;
-        letter-spacing: 0.5px;
-        flex-shrink: 0;
-    }
-    .phone-input-wrap input {
-        border: 0 !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        padding: 12px 14px;
-        color: #fff;
-        font: 14px var(--font-body);
-        width: 100%;
-        outline: none;
-    }
-
-    /* OTP Formatter Input */
-    .otp-code-input {
-        letter-spacing: 8px !important;
-        text-align: center !important;
-        font-size: 22px !important;
-        font-weight: 700 !important;
-        font-family: var(--font-display) !important;
-        color: var(--signal-cyan) !important;
-    }
-
-    .step-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        background: rgba(0, 229, 255, 0.08);
-        border: 1px solid rgba(0, 229, 255, 0.25);
-        border-radius: 20px;
-        font-size: 11px;
-        color: var(--signal-cyan);
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        margin-bottom: 6px;
-        width: fit-content;
-    }
-
-    .sms-banner {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        background: rgba(0, 229, 255, 0.08);
-        border: 1px solid rgba(0, 229, 255, 0.25);
-        border-radius: 8px;
-        padding: 10px 14px;
-        margin-bottom: 14px;
-        font-size: 12px;
-        color: #e0f7fa;
-        line-height: 1.4;
-    }
-
+    .auth-heading h2{font-family:var(--font-display);font-size:24px;color:var(--text-primary)}
+    .auth-heading p{font-size:13.5px;color:var(--text-secondary);margin-top:4px}
+    .auth-method-toggle{display:flex;background:var(--bg-input);border:1px solid var(--line);border-radius:8px;padding:4px;gap:4px;margin-bottom:4px}
+    .method-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--text-secondary);font-family:var(--font-display);font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+    .method-btn:hover{color:var(--text-primary)}
+    .method-btn.active{background:var(--signal-cyan-subtle);border-color:rgba(14,165,233,.35);color:var(--signal-cyan)}
+    .phone-input-wrap{display:flex;align-items:center;background:var(--bg-input);border:1px solid var(--line-bright);border-radius:8px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+    .phone-input-wrap:focus-within{border-color:var(--signal-cyan);box-shadow:0 0 0 2px rgba(14,165,233,.22)}
+    .phone-prefix{padding:11px 13px;background:var(--bg-subtle);border-right:1px solid var(--line);color:var(--text-primary);font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0}
+    .phone-input-wrap input{border:0;background:transparent;box-shadow:none;padding:11px 14px;width:100%;min-height:42px}
+    .phone-input-wrap input:focus{box-shadow:none}
+    .otp-code-input{letter-spacing:8px;text-align:center;font-size:22px;font-weight:700;font-family:var(--font-display);color:var(--signal-cyan)}
+    .step-pill{font-size:13px;font-weight:600;color:var(--signal-cyan);margin-bottom:8px}
+    .sms-banner{background:var(--signal-cyan-subtle);border:1px solid rgba(14,165,233,.28);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--text-primary);line-height:1.5}
     .auth-message{font-size:13px;min-height:18px;color:var(--signal-amber);text-align:center}
-    .auth-note{text-align:center;color:var(--text-tertiary);font-size:11px;margin-top:16px;line-height:1.5}
-    .auth-switch{border:0;background:none;color:var(--signal-cyan);cursor:pointer;font:inherit}
-    .auth-footnote{font-size:13px;color:var(--text-secondary);text-align:center;margin-top:4px}
-
-    /* Modal for Registration OTP Verification */
-    .otp-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(7, 10, 15, 0.88);
-        backdrop-filter: blur(8px);
-        z-index: 9000;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-    }
-    .otp-overlay.active { display: flex; }
-    .otp-modal {
-        background: #0d131d;
-        border: 1px solid var(--signal-cyan);
-        box-shadow: 0 0 35px rgba(0, 229, 255, 0.25);
-        border-radius: 12px;
-        width: min(100%, 420px);
-        padding: 26px 22px;
-        text-align: center;
-        animation: modalScale 0.25s ease;
-    }
-    @keyframes modalScale {
-        from { opacity: 0; transform: scale(0.95); }
-        to { opacity: 1; transform: scale(1); }
-    }
-
-    @media(max-width:420px){.auth-card{padding:22px 18px}.auth-brand h1{font-size:27px}}
+    .auth-note{text-align:center;color:var(--text-tertiary);font-size:12px;margin-top:16px;line-height:1.5}
+    .auth-switch{border:0;background:none;color:var(--signal-cyan);cursor:pointer;font:inherit;font-weight:600}
+    .otp-overlay{position:fixed;inset:0;background:rgba(6,10,18,.84);backdrop-filter:blur(6px);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px}
+    .otp-overlay.active{display:flex}
+    .otp-modal{background:var(--bg-card);border:1px solid var(--line-bright);box-shadow:var(--shadow-modal);border-radius:12px;width:min(100%,420px);padding:26px 22px;text-align:center}
+    @media(max-width:420px){.auth-card{padding:22px 18px}.auth-brand h1{font-size:25px}}
   </style>
 </head>
 <body>
@@ -240,7 +100,7 @@
           <button type="button" class="auth-switch" id="toForgotBtn" style="font-size:12px; color:var(--signal-cyan); font-weight:600;">Forgot Password?</button>
         </div>
 
-        <button class="btn btn-block" type="submit">SIGN IN →</button>
+        <button class="btn btn-block" type="submit">Sign In</button>
         <p class="auth-message" id="signinMessage" role="status" aria-live="polite"></p>
         <p class="auth-footnote">New to VELOCHECK? <button class="auth-switch" type="button" data-show="register">Create an account</button></p>
       </form>
@@ -295,7 +155,7 @@
           <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter your password" required>
         </div>
 
-        <button class="btn btn-block" type="submit" id="registerSubmitBtn">CREATE ACCOUNT →</button>
+        <button class="btn btn-block" type="submit" id="registerSubmitBtn">Create Account</button>
         <p class="auth-message" id="registerMessage" role="status" aria-live="polite"></p>
         <p class="auth-footnote">Already registered? <button class="auth-switch" type="button" data-show="signin">Sign in</button></p>
       </form>
@@ -337,7 +197,7 @@
             <input id="forgotEmail" type="email" placeholder="you@example.com">
           </div>
 
-          <button class="btn btn-block" type="button" id="sendForgotOtpBtn" style="margin-top:12px;">SEND OTP VERIFICATION CODE →</button>
+          <button class="btn btn-block" type="button" id="sendForgotOtpBtn" style="margin-top:12px;">Send Verification Code</button>
         </div>
 
         <!-- Step 2: OTP Verification Input -->
@@ -345,11 +205,8 @@
           <div class="step-pill">Step 2 of 3 · Verify Identity</div>
           
           <div class="sms-banner">
-            <div style="font-size: 20px;">📱</div>
-            <div>
-              <strong>SMS Code Dispatched</strong><br>
-              A 6-digit verification code has been sent directly to <strong id="forgotTargetLabel">+91 ----------</strong> via mobile SMS. Please check your phone messages.
-            </div>
+            <strong>Code sent via SMS</strong><br>
+            A 6-digit code was sent to <strong id="forgotTargetLabel">+91 ----------</strong>. Check your phone messages.
           </div>
 
           <div class="field">
@@ -362,12 +219,12 @@
             <button type="button" class="auth-switch" id="forgotChangeDestBtn" style="font-size:12px; color:var(--text-secondary);">Change number/email</button>
           </div>
 
-          <button class="btn btn-block" type="button" id="verifyForgotOtpBtn" style="margin-top:14px;">VERIFY CODE &amp; CONTINUE →</button>
+          <button class="btn btn-block" type="button" id="verifyForgotOtpBtn" style="margin-top:14px;">Verify Code &amp; Continue</button>
         </div>
 
         <!-- Step 3: New Password Creation -->
         <div id="forgotStep3" class="forgot-step" style="display:none;">
-          <div class="step-pill" style="border-color:rgba(0,255,136,0.3); color:#00ff88;">Step 3 of 3 · Set New Password</div>
+          <div class="step-pill" style="color:var(--signal-green);">Step 3 of 3 · Set new password</div>
           
           <div class="field">
             <label for="newPassword">New Password (minimum 8 characters)</label>
@@ -379,11 +236,11 @@
             <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-type new password" required>
           </div>
 
-          <button class="btn btn-block" type="button" id="submitNewPasswordBtn" style="margin-top:12px;">UPDATE PASSWORD &amp; SIGN IN →</button>
+          <button class="btn btn-block" type="button" id="submitNewPasswordBtn" style="margin-top:12px;">Update Password &amp; Sign In</button>
         </div>
 
         <p class="auth-message" id="forgotMessage" role="status" aria-live="polite"></p>
-        <p class="auth-footnote"><button class="auth-switch" type="button" data-show="signin">← Return to Sign In</button></p>
+        <p class="auth-footnote"><button class="auth-switch" type="button" data-show="signin">Back to Sign In</button></p>
       </form>
     </section>
 
@@ -395,8 +252,7 @@
        ============================================================ -->
   <div class="otp-overlay" id="regOtpOverlay" role="dialog" aria-modal="true" aria-labelledby="regOtpModalTitle">
     <div class="otp-modal">
-      <div style="font-size:36px; margin-bottom:8px;">📱</div>
-      <h3 id="regOtpModalTitle" style="font-family:var(--font-display); font-size:20px; color:#fff; letter-spacing:0.8px;">Check Your Mobile Phone</h3>
+      <h3 id="regOtpModalTitle" style="font-family:var(--font-display); font-size:20px; color:var(--text-primary);">Check Your Mobile Phone</h3>
       <p style="font-size:13px; color:var(--text-secondary); margin-top:6px; line-height: 1.5;">
         A 6-digit OTP verification code has been dispatched directly to your mobile number:<br>
         <strong id="regOtpPhoneLabel" style="color:var(--signal-cyan); font-size: 15px;">+91 ----------</strong>
@@ -411,7 +267,7 @@
         <button type="button" class="auth-switch" id="regResendOtpBtn" style="font-size:12px;">Resend SMS in <span id="regCountdown">60</span>s</button>
       </div>
 
-      <button class="btn btn-block" type="button" id="regVerifySubmitBtn">VERIFY &amp; COMPLETE REGISTRATION →</button>
+      <button class="btn btn-block" type="button" id="regVerifySubmitBtn">Verify &amp; Complete Registration</button>
       <button class="auth-switch" type="button" id="regCancelOtpBtn" style="margin-top:14px; font-size:12px; color:var(--text-tertiary);">Cancel &amp; Edit Details</button>
       
       <p class="auth-message" id="regOtpMessage" style="margin-top:10px;"></p>
@@ -564,11 +420,11 @@
       if (method === 'email') {
         registerEmail.setAttribute('required', 'required');
         registerPhone.removeAttribute('required');
-        document.getElementById('registerSubmitBtn').textContent = 'CREATE ACCOUNT →';
+        document.getElementById('registerSubmitBtn').textContent = 'Create Account';
       } else {
         registerPhone.setAttribute('required', 'required');
         registerEmail.removeAttribute('required');
-        document.getElementById('registerSubmitBtn').textContent = 'SEND SMS OTP & VERIFY PHONE →';
+        document.getElementById('registerSubmitBtn').textContent = 'Send SMS Code & Verify Phone';
       }
     }
     regMethodEmailBtn.addEventListener('click', () => setRegMethod('email'));
@@ -622,7 +478,7 @@
           // Never returns OTP to laptop. Code is sent directly to mobile phone via SMS gateway.
           return {
             success: true,
-            message: `📲 Verification code sent via SMS directly to ${destination}. Please check your phone.`
+            message: `Verification code sent via SMS to ${destination}. Please check your phone.`
           };
         } else {
           return { success: false, error: data.error || 'Failed to dispatch SMS' };
@@ -640,7 +496,7 @@
         localStorage.setItem('velocheck.activeOtpStore', JSON.stringify(otpStore));
         return {
           success: true,
-          message: `📲 SMS dispatched to ${destination}. (Connect Fast2SMS/Twilio in .env for live cellular carrier delivery).`
+          message: `Verification code queued for ${destination}. (Configure SMS provider for live delivery.)`
         };
       }
     }

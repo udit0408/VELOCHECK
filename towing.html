@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="leaflet.css">
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#090e1a">
+    <meta name="theme-color" content="#f1f5fa">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -50,7 +50,7 @@
             <span class="mark"></span>
             <div>
                 <h1 class="title">VELOCHECK</h1>
-                <p class="tagline">Operator 9140 · Udit Veer Singh</p>
+                <p class="tagline">Roadside help &amp; booking</p>
             </div>
         </div>
         <div class="vc-header-meta">Telemetry link<br><strong id="espLinkStatus">Direct Wi-Fi</strong></div>
@@ -62,47 +62,42 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
             </a>
             <div style="flex:1; min-width:0;">
-                <h2 class="page-title">Roadside Towing &amp; Service Bookings</h2>
-                <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
-                    Digital Pass Generator · Live Towing Fleet &amp; Tyre Service Appointments
+                <h2 class="page-title">Towing &amp; Service Booking</h2>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">
+                    Find a nearby tow truck or book a service pass.
                 </p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <button type="button" class="btn btn-primary btn-sm" id="openTokenModalBtn">
-                    🎟️ Book Pass
-                </button>
+                <button type="button" class="btn btn-sm" id="openTokenModalBtn">Book Pass</button>
                 <button type="button" class="btn btn-outline btn-sm" id="openMyTokensBtn">
-                    📋 My Passes (<span id="tokenCountBadge">0</span>)
+                    My Passes (<span id="tokenCountBadge">0</span>)
                 </button>
             </div>
         </div>
 
         <!-- Service Quick Bar -->
         <div class="service-quick-bar">
-            <div class="service-quick-card towing" data-service-type="TOWING" id="quickCardTowing">
-                <div class="sqc-icon">🚨</div>
+            <button type="button" class="service-quick-card towing" data-service-type="TOWING" id="quickCardTowing">
                 <div class="sqc-body">
-                    <strong>Emergency Towing Dispatch</strong>
-                    <span>Live roadside fleet with GPS route &amp; traffic ETA</span>
+                    <strong>Emergency Towing</strong>
+                    <span>Nearby tow trucks with map route and ETA</span>
                 </div>
-                <button type="button" class="sqc-btn">Dispatch →</button>
-            </div>
-            <div class="service-quick-card checkup" data-service-type="TYRE_CHECKUP" id="quickCardCheckup">
-                <div class="sqc-icon">🔍</div>
+                <span class="sqc-btn">Dispatch</span>
+            </button>
+            <button type="button" class="service-quick-card checkup" data-service-type="TYRE_CHECKUP" id="quickCardCheckup">
                 <div class="sqc-body">
-                    <strong>Service Center: Tyre Checkup</strong>
-                    <span>3D laser tread depth, TPMS &amp; wheel balance</span>
+                    <strong>Tyre Checkup</strong>
+                    <span>Tread depth, pressure, and wheel balance</span>
                 </div>
-                <button type="button" class="sqc-btn">Book Bay →</button>
-            </div>
-            <div class="service-quick-card replacement" data-service-type="TYRE_REPLACEMENT" id="quickCardReplacement">
-                <div class="sqc-icon">🔄</div>
+                <span class="sqc-btn">Book Bay</span>
+            </button>
+            <button type="button" class="service-quick-card replacement" data-service-type="TYRE_REPLACEMENT" id="quickCardReplacement">
                 <div class="sqc-body">
-                    <strong>Service Center: Tyre Replacement</strong>
-                    <span>Premium radials, high-speed balancing &amp; swap</span>
+                    <strong>Tyre Replacement</strong>
+                    <span>New tyres, balancing, and nitrogen fill</span>
                 </div>
-                <button type="button" class="sqc-btn">Reserve Tyres →</button>
-            </div>
+                <span class="sqc-btn">Reserve</span>
+            </button>
         </div>
 
         <div class="tow-layout">
@@ -330,24 +325,24 @@
             <div class="vc-modal">
                 <div class="vc-modal-head">
                     <div class="vc-modal-title">
-                        <span id="modalIcon">🎫</span>
-                        <span id="tokenModalTitle">Digital Service Pass Generator</span>
-                        <span class="vc-modal-title-pill" id="modalSubPill">FAST DISPATCH</span>
+                        <span id="modalIcon" aria-hidden="true"></span>
+                        <span id="tokenModalTitle">Book Service Pass</span>
+                        <span class="vc-modal-title-pill" id="modalSubPill">Fast dispatch</span>
                     </div>
-                    <button type="button" class="vc-modal-close" id="closeTokenModalBtn" aria-label="Close modal">✕</button>
+                    <button type="button" class="vc-modal-close" id="closeTokenModalBtn" aria-label="Close modal">×</button>
                 </div>
 
                 <!-- Form View -->
                 <div class="vc-modal-body" id="tokenFormView">
                     <div class="service-tabs" role="tablist">
                         <button type="button" class="service-tab-btn active" data-tab="TOWING" id="tabTowing">
-                            🚨 Emergency Towing
+                            Towing
                         </button>
                         <button type="button" class="service-tab-btn" data-tab="TYRE_CHECKUP" id="tabCheckup">
-                            🔍 Tyre Checkup
+                            Tyre Checkup
                         </button>
                         <button type="button" class="service-tab-btn" data-tab="TYRE_REPLACEMENT" id="tabReplacement">
-                            🔄 Tyre Replacement
+                            Tyre Replacement
                         </button>
                     </div>
 
@@ -358,12 +353,12 @@
                             <!-- App Auto-Generated Token ID Banner -->
                             <div class="token-auto-banner full">
                                 <div class="auto-banner-info">
-                                    <span class="auto-banner-label">⚡ APP AUTO-GENERATED TOKEN ID</span>
+                                    <span class="auto-banner-label">Pass ID</span>
                                     <div class="auto-banner-code" id="formAutoTokenDisplay">TOW-9410-LKO</div>
-                                    <span class="auto-banner-sub">Unique reservation token generated automatically by Velocheck</span>
+                                    <span class="auto-banner-sub">Generated automatically for this booking</span>
                                 </div>
-                                <button type="button" class="btn btn-outline btn-sm" id="formRegenTokenBtn" title="Generate another Token ID">
-                                    🔄 Refresh Token
+                                <button type="button" class="btn btn-outline btn-sm" id="formRegenTokenBtn" title="Generate another ID">
+                                    New ID
                                 </button>
                                 <input type="hidden" id="tokenAutoGeneratedId" value="">
                             </div>
@@ -486,8 +481,8 @@
                         </div>
 
                         <div style="margin-top: 18px; display:flex; gap:10px;">
-                            <button type="submit" class="btn btn-primary" id="generateTokenSubmitBtn" style="flex:1; padding: 12px 18px; font-size:14px;">
-                                ⚡ GENERATE SECURE DIGITAL PASS
+                            <button type="submit" class="btn btn-block" id="generateTokenSubmitBtn">
+                                Generate Service Pass
                             </button>
                         </div>
                     </form>
@@ -521,10 +516,8 @@
                         </div>
 
                         <div class="pass-barcode-wrap">
-                            <div class="pass-barcode" title="Encrypted Digital Security Barcode">
-                                <div class="pass-laser-line"></div>
-                            </div>
-                            <span style="font-size:10px; color:var(--text-tertiary); letter-spacing:2px; margin-top:4px;">SECURE VERIFIED TELEMETRY DISPATCH MATRIX</span>
+                            <div class="pass-barcode" title="Service pass barcode"></div>
+                            <span style="font-size:12px; color:var(--text-tertiary); margin-top:6px;">Show this pass or PIN to the driver or service bay</span>
                         </div>
 
                         <div class="pass-details-grid">
@@ -847,11 +840,11 @@
 
                         const popupContent =
                             '<div class="map-popup-head">' + t.name + '</div>' +
-                            '<div class="map-popup-sub">⭐ ' + t.rating + ' · Truck #' + (t.index + 1) + '</div>' +
-                            '<div style="margin:5px 0; font-size:11.5px; font-weight:700; color:' + t.traffic.color + ';">🚦 ' + t.traffic.tag + '</div>' +
-                            '<div style="font-size:11px; color:#627285; margin-bottom:5px;">Via ' + t.traffic.road + '</div>' +
-                            '<p style="font-size:12px; color:#94a3b8; margin: 4px 0 8px;">' + t.note + '</p>' +
-                            '<a class="map-popup-btn" href="tel:' + t.phone + '">📞 Call ' + t.phone + '</a>';
+                            '<div class="map-popup-sub">Rating ' + t.rating + ' · Operator #' + (t.index + 1) + '</div>' +
+                            '<div style="margin:4px 0; font-size:12.5px; font-weight:600; color:var(--text-primary);">' + t.traffic.tag + '</div>' +
+                            '<div style="font-size:12px; color:var(--text-tertiary); margin-bottom:6px;">Via ' + t.traffic.road + '</div>' +
+                            '<p style="font-size:13px; color:var(--text-secondary); margin:4px 0 8px;">' + t.note + '</p>' +
+                            '<a class="map-popup-btn" href="tel:' + t.phone + '">Call ' + t.phone + '</a>';
 
                         marker.bindPopup(popupContent, { offset: [0, -14] });
 
@@ -1007,12 +1000,12 @@
             function renderOfflineFallback() {
                 const mapContainer = document.getElementById("towMap");
                 if (!mapContainer) return;
-                mapContainer.innerHTML = 
-                    '<div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center; background:#0b111b; color:#94a3b8;">' +
-                    '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" style="margin-bottom:12px;"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>' +
-                    '<h4 style="color:#fff; margin-bottom:6px; font-family:var(--font-display); letter-spacing:1px;">Interactive Radar Active</h4>' +
-                    '<p style="font-size:13px; max-width:280px; margin-bottom:12px;">Map tiles are loading or in offline mode. Nearby trucks are active below.</p>' +
-                    '<button class="btn btn-outline" onclick="location.reload()" style="font-size:11px; padding:6px 12px;">↻ Reload Map</button>' +
+                mapContainer.innerHTML =
+                    '<div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center; background:var(--bg-canvas); color:var(--text-secondary);">' +
+                    '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" style="margin-bottom:12px;"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>' +
+                    '<h4 style="color:var(--text-primary); margin-bottom:6px; font-family:var(--font-display);">Map offline</h4>' +
+                    '<p style="font-size:13.5px; max-width:260px; margin-bottom:14px;">Map tiles could not load. Tow operators are still listed alongside.</p>' +
+                    '<button class="btn btn-outline btn-sm" onclick="location.reload()">Reload Map</button>' +
                     '</div>';
                 if (mapApiTag) mapApiTag.textContent = "Radar Mode";
             }
@@ -1176,11 +1169,10 @@
 
                 if (type === "TOWING") {
                     tabTowing.classList.add("active");
-                    modalIcon.textContent = "🚨";
-                    tokenModalTitle.textContent = "Emergency Towing Dispatch Pass";
-                    modalSubPill.textContent = "RAPID FLEET";
+                    modalIcon.textContent = "";
+                    tokenModalTitle.textContent = "Emergency Towing Pass";
+                    modalSubPill.textContent = "Roadside fleet";
                     modalSubPill.style.color = "var(--signal-cyan)";
-                    modalSubPill.style.borderColor = "var(--signal-cyan)";
 
                     towingDriverField.style.display = "flex";
                     serviceCenterField.style.display = "none";
@@ -1197,11 +1189,10 @@
                     }
                 } else if (type === "TYRE_CHECKUP") {
                     tabCheckup.classList.add("active");
-                    modalIcon.textContent = "🔍";
-                    tokenModalTitle.textContent = "Service Center: Tyre Checkup Pass";
-                    modalSubPill.textContent = "DIAGNOSTIC BAY";
+                    modalIcon.textContent = "";
+                    tokenModalTitle.textContent = "Tyre Checkup Pass";
+                    modalSubPill.textContent = "Service bay";
                     modalSubPill.style.color = "var(--signal-amber)";
-                    modalSubPill.style.borderColor = "var(--signal-amber)";
 
                     towingDriverField.style.display = "none";
                     serviceCenterField.style.display = "flex";
@@ -1209,11 +1200,10 @@
                     replacementOptionsField.style.display = "none";
                 } else if (type === "TYRE_REPLACEMENT") {
                     tabReplacement.classList.add("active");
-                    modalIcon.textContent = "🔄";
-                    tokenModalTitle.textContent = "Service Center: Tyre Replacement Pass";
-                    modalSubPill.textContent = "WHEEL BAY";
+                    modalIcon.textContent = "";
+                    tokenModalTitle.textContent = "Tyre Replacement Pass";
+                    modalSubPill.textContent = "Service bay";
                     modalSubPill.style.color = "var(--signal-green)";
-                    modalSubPill.style.borderColor = "var(--signal-green)";
 
                     towingDriverField.style.display = "none";
                     serviceCenterField.style.display = "flex";
@@ -1280,9 +1270,9 @@
 
                 tokenFormView.style.display = "none";
                 tokenPassCardView.style.display = "flex";
-                tokenModalTitle.textContent = "Official Digital Service Pass";
-                modalSubPill.textContent = "VERIFIED PIN";
-                modalIcon.textContent = "🎟️";
+                tokenModalTitle.textContent = "Service Pass";
+                modalSubPill.textContent = "Confirmed";
+                modalIcon.textContent = "";
             }
 
             // Form Submit Handler
@@ -1325,7 +1315,7 @@
                 const loc = tokenLocation.value.trim() || "Hazratganj, Lucknow (GPS Lock: 26.8467° N, 80.9462° E)";
 
                 generateTokenSubmitBtn.disabled = true;
-                generateTokenSubmitBtn.innerHTML = "⚡ GENERATING ENCRYPTED PASS...";
+                generateTokenSubmitBtn.textContent = "Generating pass...";
 
                 try {
                     const token = await VelocheckAuth.generateServiceToken({
@@ -1350,7 +1340,7 @@
                     alert("Error creating pass token: " + err.message);
                 } finally {
                     generateTokenSubmitBtn.disabled = false;
-                    generateTokenSubmitBtn.innerHTML = "⚡ GENERATE SECURE DIGITAL PASS";
+                    generateTokenSubmitBtn.textContent = "Generate Service Pass";
                 }
             });
 
@@ -1470,9 +1460,8 @@
                     if (!tokens || tokens.length === 0) {
                         listContainer.innerHTML = 
                             '<div style="text-align:center; padding:30px 10px; color:var(--text-secondary);">' +
-                            '<div style="font-size:36px; margin-bottom:8px;">🎫</div>' +
-                            '<h4 style="color:#fff; margin-bottom:4px;">No Service Passes Found</h4>' +
-                            '<p style="font-size:12.5px; max-width:320px; margin:0 auto 16px;">You haven\'t booked any towing trucks or tyre checkups yet. Generate your first pass above.</p>' +
+                            '<h4 style="color:var(--text-primary); margin-bottom:6px;">No service passes yet</h4>' +
+                            '<p style="font-size:13.5px; max-width:300px; margin:0 auto 14px;">Book towing or a tyre checkup to see your passes here.</p>' +
                             '</div>';
                         return;
                     }

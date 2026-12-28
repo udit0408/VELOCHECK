@@ -474,7 +474,7 @@ const VelocheckAuth = {
         localStorage.setItem('velocheck_subscription_date', new Date().toISOString());
 
         try {
-            await fetch(`${this.getApiBase()}/api/subscription/upgrade`, {
+            await fetch(`${API_BASE_URL}/subscription/upgrade`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ tier: normalizedTier, billingCycle: cycle })

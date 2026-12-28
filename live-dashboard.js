@@ -247,15 +247,15 @@ const VeloCheckLive = (() => {
     });
 
     const parts = [
-      { label: "Normal", value: count.ok, color: "#0ea5e9", status: "ok" },
-      { label: "Check Recommended", value: count.warn, color: "#f59e0b", status: "warn" },
-      { label: "Action Required", value: count.crit, color: "#ef4444", status: "crit" }
+      { label: "Normal", value: count.ok, color: "#2558b8", status: "ok" },
+      { label: "Check Recommended", value: count.warn, color: "#b45309", status: "warn" },
+      { label: "Action Required", value: count.crit, color: "#b91c1c", status: "crit" }
     ].filter((x) => x.value > 0);
 
     const chartContainer = box.querySelector(".health-chart");
     VC.donutChart(
       chartContainer,
-      parts.length ? parts : [{ label: "Data Unavailable", value: 1, color: "#334155", status: "waiting" }],
+      parts.length ? parts : [{ label: "Data Unavailable", value: 1, color: "#cbd5e1", status: "waiting" }],
       (selectedPart) => {
         // When user clicks the pie chart or a slice, open the detail modal!
         showDetail(wheels[0], selectedPart ? `${selectedPart.label} Slice` : "Health Overview");
@@ -344,41 +344,41 @@ const VeloCheckLive = (() => {
       const pDiff = hasNumber(n.pressure_psi) && hasNumber(cur.pressure_psi) ? n.pressure_psi - cur.pressure_psi : 0;
       const tDiff = hasNumber(n.temperature_c) && hasNumber(cur.temperature_c) ? n.temperature_c - cur.temperature_c : 0;
 
-      const pTrend = Math.abs(pDiff) < 0.1 ? "→ Stable" : pDiff > 0 ? "↗ Rising (+ " + pDiff.toFixed(1) + " psi)" : "↘ Dropping (" + pDiff.toFixed(1) + " psi)";
-      const tTrend = Math.abs(tDiff) < 0.2 ? "→ Stable" : tDiff > 0 ? "↗ Warming (+ " + tDiff.toFixed(1) + " °C)" : "↘ Cooling (" + tDiff.toFixed(1) + " °C)";
+      const pTrend = Math.abs(pDiff) < 0.1 ? "Stable" : pDiff > 0 ? "Rising (+" + pDiff.toFixed(1) + " psi)" : "Dropping (" + pDiff.toFixed(1) + " psi)";
+      const tTrend = Math.abs(tDiff) < 0.2 ? "Stable" : tDiff > 0 ? "Warming (+" + tDiff.toFixed(1) + " °C)" : "Cooling (" + tDiff.toFixed(1) + " °C)";
 
       content.innerHTML = `
-        <div class="detail-stat full-width" style="border-left: 3px solid var(--signal-cyan);">
-          <div class="label">Measuring Time (Current Sensor Record)</div>
+        <div class="detail-stat full-width">
+          <div class="label">Measuring time (latest reading)</div>
           <div class="value">${timeText(data.measuring_time || cur.recorded_at)}</div>
-          <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">
-            Current Telemetry: <strong>${fmt(cur.pressure_psi, "psi")}</strong> · <strong>${fmt(cur.temperature_c, "°C")}</strong> · <strong>${fmt(cur.tread_depth_mm, "mm")}</strong>
+          <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px;">
+            Current: <strong>${fmt(cur.pressure_psi, "psi")}</strong> · <strong>${fmt(cur.temperature_c, "°C")}</strong> · <strong>${fmt(cur.tread_depth_mm, "mm")}</strong>
           </div>
         </div>
 
         <div class="detail-stat">
-          <div class="label">Previous Record</div>
+          <div class="label">Previous reading</div>
           <div class="value">${fmt(p.pressure_psi, "psi")} · ${fmt(p.temperature_c, "°C")}</div>
-          <div style="font-size: 10.5px; color: var(--text-tertiary); margin-top: 3px;">
-            Tread: ${fmt(p.tread_depth_mm, "mm")} | Recorded: ${timeText(p.recorded_at)}
+          <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 3px;">
+            Tread: ${fmt(p.tread_depth_mm, "mm")} · ${timeText(p.recorded_at)}
           </div>
         </div>
 
         <div class="detail-stat">
-          <div class="label">Avg 20 Measuring Values</div>
+          <div class="label">Average (last 20 readings)</div>
           <div class="value">${fmt(a.pressure_psi, "psi")} · ${fmt(a.temperature_c, "°C")}</div>
-          <div style="font-size: 10.5px; color: var(--text-tertiary); margin-top: 3px;">
-            Avg Tread: ${fmt(a.tread_depth_mm, "mm")} (${data.count || 0} samples)
+          <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 3px;">
+            Avg tread: ${fmt(a.tread_depth_mm, "mm")} (${data.count || 0} samples)
           </div>
         </div>
 
-        <div class="detail-stat full-width" style="background: rgba(0, 229, 255, 0.08); border-color: var(--line-bright);">
-          <div class="label" style="color: var(--signal-cyan);">Next Predicted Data (Linear Regression Trend)</div>
-          <div class="value" style="font-size: 20px; color: var(--signal-cyan);">
+        <div class="detail-stat full-width" style="background: rgba(14, 165, 233, 0.08); border-color: var(--line-accent);">
+          <div class="label" style="color: var(--signal-cyan);">Next predicted reading</div>
+          <div class="value" style="font-size: 19px; color: var(--signal-cyan);">
             ${fmt(n.pressure_psi, "psi")} · ${fmt(n.temperature_c, "°C")} · ${fmt(n.tread_depth_mm, "mm")}
           </div>
           <div class="trend-badge" style="color: var(--text-secondary); margin-top: 6px;">
-            Pressure Trend: <span style="color: ${pDiff > 0.1 ? 'var(--signal-amber)' : 'var(--signal-cyan)'}">${pTrend}</span> &nbsp;|&nbsp; 
+            Pressure: <span style="color: ${pDiff > 0.1 ? 'var(--signal-amber)' : 'var(--signal-cyan)'}">${pTrend}</span> · 
             Temp: <span style="color: ${tDiff > 0.2 ? 'var(--signal-red)' : 'var(--signal-cyan)'}">${tTrend}</span>
           </div>
         </div>
@@ -415,8 +415,8 @@ const VeloCheckLive = (() => {
       drawGauge("treadRear", r.rear?.tread_depth_mm, d, "rear")
     ];
 
-    trend("pressureTrend", cachedHistory, ["front", "rear"], "pressure_psi", 20, 45, ["#00e5ff", "#ffb300"]);
-    trend("tempTrend", cachedHistory, ["front", "rear"], "temperature_c", 20, 100, ["#00e5ff", "#ffb300"]);
+    trend("pressureTrend", cachedHistory, ["front", "rear"], "pressure_psi", 20, 45, ["#2558b8", "#b45309"]);
+    trend("tempTrend", cachedHistory, ["front", "rear"], "temperature_c", 20, 100, ["#2558b8", "#b45309"]);
 
     renderCommon(r, statuses, ["front", "rear"]);
   }
@@ -438,8 +438,8 @@ const VeloCheckLive = (() => {
     w.forEach((x, i) => statuses.push(drawGauge(`t${ids[i]}`, r[x]?.temperature_c, t, x)));
     w.forEach((x, i) => statuses.push(drawGauge(`d${ids[i]}`, r[x]?.tread_depth_mm, d, x)));
 
-    trend("pressureTrend", cachedHistory, w, "pressure_psi", 20, 45, ["#0ea5e9", "#10b981", "#f59e0b", "#ef4444"]);
-    trend("tempTrend", cachedHistory, w, "temperature_c", 20, 100, ["#0ea5e9", "#10b981", "#f59e0b", "#ef4444"]);
+    trend("pressureTrend", cachedHistory, w, "pressure_psi", 20, 45, ["#2558b8", "#15803d", "#b45309", "#b91c1c"]);
+    trend("tempTrend", cachedHistory, w, "temperature_c", 20, 100, ["#2558b8", "#15803d", "#b45309", "#b91c1c"]);
 
     renderCommon(r, statuses, w);
   }
@@ -456,15 +456,11 @@ const VeloCheckLive = (() => {
 
     if (srcBadge) {
       if (isOfflineSimulated) {
-        srcBadge.innerHTML = '○ Simulated Demo Mode';
-        srcBadge.style.color = 'var(--signal-amber)';
-        srcBadge.style.borderColor = 'rgba(245, 158, 11, 0.3)';
-        srcBadge.style.background = 'rgba(245, 158, 11, 0.08)';
+        srcBadge.textContent = 'Demo mode';
+        srcBadge.className = 'status-chip warn';
       } else {
-        srcBadge.innerHTML = '● Live ESP32 Sensor';
-        srcBadge.style.color = 'var(--signal-green)';
-        srcBadge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
-        srcBadge.style.background = 'rgba(16, 185, 129, 0.08)';
+        srcBadge.textContent = 'Live sensor';
+        srcBadge.className = 'status-chip';
       }
     }
 

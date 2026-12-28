@@ -90,7 +90,7 @@
 
         const aiBubble = document.createElement("div");
         aiBubble.className = "ai-chat-bubble ai";
-        aiBubble.innerHTML = `<strong>Velocheck AI Assistant:</strong><br>${matchedResponse}<br><span style="display:block; margin-top:6px; font-size:11px; opacity:0.6;">💡 Guidance only. Certified physical inspection recommended for safety.</span>`;
+        aiBubble.innerHTML = `<strong>Velocheck Assistant:</strong><br>${matchedResponse}<br><span style="display:block; margin-top:6px; font-size:12px; color:var(--text-tertiary);">Guidance only. Have tyres checked in person if unsure.</span>`;
         chatWindow.appendChild(aiBubble);
         chatWindow.scrollTop = chatWindow.scrollHeight;
       }, 350);
@@ -113,27 +113,27 @@
         if (analysisResult) {
           analysisResult.style.display = "block";
           analysisResult.innerHTML =
-            '<div style="text-align:center; padding:12px; color:var(--text-secondary); font-size:12.5px;">⏳ Analyzing tread pattern, groove definition, and surface condition...</div>';
+            '<div style="text-align:center; padding:12px; color:var(--text-secondary); font-size:13px;">Checking photo...</div>';
 
           // Simulate realistic optical tread analysis
           setTimeout(() => {
             analysisResult.innerHTML = `
-              <div style="background:rgba(255,255,255,0.03); border:1px solid var(--line-bright); border-radius:8px; padding:14px; display:flex; flex-direction:column; gap:8px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-size:12px; font-weight:700; color:var(--signal-cyan); text-transform:uppercase;">Visual Inspection Findings</span>
-                  <span class="status-chip" style="font-size:10px;">Informational Check</span>
+              <div style="background:var(--bg-canvas); border:1px solid var(--line-bright); border-radius:8px; padding:16px; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <span style="font-size:13.5px; font-weight:700; color:var(--text-primary);">Demo photo check</span>
+                  <span class="status-chip">Estimate only</span>
                 </div>
-                <div style="font-size:13px; line-height:1.45; color:var(--text-primary);">
-                  • <strong>Tread Pattern:</strong> Deep longitudinal water channels detected; sipes visible.<br>
-                  • <strong>Estimated Remaining Life:</strong> ~60% – 70% (Estimated 4.8 – 5.5 mm remaining).<br>
-                  • <strong>Surface Condition:</strong> No severe cracking or bead damage detected in photograph.
+                <div style="font-size:13.5px; line-height:1.55; color:var(--text-primary);">
+                  • <strong>Tread pattern:</strong> Longitudinal water grooves appear visible.<br>
+                  • <strong>Estimated remaining life:</strong> ~60% – 70% (roughly 4.8 – 5.5 mm).<br>
+                  • <strong>Surface condition:</strong> Check sidewalls closely for cracks or bulges.
                 </div>
-                <div style="padding:8px 10px; background:rgba(245,158,11,0.08); border-radius:6px; border:1px solid rgba(245,158,11,0.2); font-size:11.5px; color:var(--signal-amber);">
-                  ⚠️ <strong>Important Safety Note:</strong> Visual photo analysis cannot measure internal tyre pressure, cord separation, or hidden punctures. Always verify with a manual tread depth gauge and calibrated pressure gauge.
+                <div style="padding:10px 12px; background:var(--signal-amber-subtle); border-radius:6px; border:1px solid rgba(245,158,11,0.28); font-size:12.5px; color:var(--signal-amber);">
+                  <strong>Note:</strong> A photo cannot measure air pressure or hidden damage. Always verify with a tread depth gauge and pressure gauge.
                 </div>
-                <div style="display:flex; gap:8px; margin-top:4px;">
-                  <a href="maintenance.html" class="btn btn-outline btn-sm" style="flex:1; text-align:center;">📋 Log in Service History</a>
-                  <a href="towing.html" class="btn btn-primary btn-sm" style="flex:1; text-align:center;">📍 Find Nearby Tyre Bay</a>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
+                  <a href="maintenance.html" class="btn btn-outline btn-sm" style="flex:1;">Log in service history</a>
+                  <a href="towing.html" class="btn btn-sm" style="flex:1;">Find a tyre bay</a>
                 </div>
               </div>
             `;
